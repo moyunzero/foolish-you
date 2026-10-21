@@ -244,8 +244,30 @@ Public privacy policy URL (configure in App Store Connect): `constants/legal.ts`
 
 ### App Store · 产品页文案（ASO 轻改 · 待粘贴）
 
-**目的：** 去掉「高难度」硬预期，对齐一次一局 + Carry + 毒舌仪式 + 静默自适应；不承诺多题/排行/提示。  
-**操作：** App Store Connect → App 信息 → 本地化（中国区 / 美国区）→ 副标题 + 描述。通常**不需**重新提审二进制；若 ASC 要求随版本元数据提交，建议挂 `2.7.0`。
+**目的：** 去掉「高难度」硬预期，对齐一次一局 + Carry + 毒舌仪式 + 静默自适应；兼顾品类搜索词；不承诺多题/排行/提示。  
+**操作：** App Store Connect → App 信息 → 本地化（中国区 / 美国区）→ **关键词** + 副标题 + 描述。通常**不需**重新提审二进制；若 ASC 要求随版本元数据提交，建议挂 `2.7.0`。
+
+#### 关键词（Keywords · ≤100 characters · 逗号分隔、逗号后无空格）
+
+Apple 会索引 App 名 + 副标题 + 本字段；字段内**不要重复**已在名/副标题出现的词（US 副标题已有 `puzzle`，故用复数 `puzzles` 与 `brain` 组合覆盖 *brain puzzle*）。
+
+拆词可同时覆盖工具建议的：*iq test* · *logic puzzles* · *brain puzzle* · *nonogram* · *brain training* · *brain test* · *mind games* · *brain games* · *logic games* · *maze puzzle*，并补上品类真名（sudoku / picross / takuzu / slitherlink）。
+
+**United States（95 / 100）— 整段粘贴到 ASC → Keywords**
+
+```
+iq,test,logic,puzzles,brain,nonogram,training,mind,games,sudoku,picross,takuzu,slitherlink,maze
+```
+
+**中国区（≤100 字）— 整段粘贴**
+
+```
+数独,数绘,数回,二进制,益智,逻辑,脑力,每日,谜题,离线,无广告,takuzu,nonogram,picross,slitherlink
+```
+
+> **描述勿写「IQ test / official IQ / medical」**：关键词仅用于发现；正文保持「daily logic / brain puzzle」即可，避免审核误判为测评类 App。
+
+#### 副标题
 
 **副标题（≤30 字 · 中国区）**
 
@@ -256,15 +278,19 @@ Public privacy policy URL (configure in App Store Connect): `constants/legal.ts`
 **副标题（≤30 characters · United States）**
 
 ```
-One puzzle. Sharp send-off.
+Daily logic puzzles & roast
 ```
+
+（原 `One puzzle. Sharp send-off.` 可留作备选；上句把 *daily / logic / puzzles* 放进副标题索引，毒舌仍用 *roast* 占位。）
+
+#### 描述
 
 **描述（中国区 · 替换「高难度」版）**
 
 ```
-傻了么是一款极简的每日益智游戏：一次只开一局。
+傻了么是一款极简的每日逻辑益智：一次只开一局脑力谜题。
 
-打开 App，系统在数独、二进制、数绘、数回里随机给你这一题。玩完或认怂，都会收到一句带点毒舌的收尾。未完成可以跨天继续，通关或认怂后再迎下一题。
+打开 App，系统在数独、二进制（Takuzu）、数绘（Nonogram / Picross）、数回（Slitherlink）里随机给你这一题。玩完或认怂，都会收到一句带点毒舌的收尾。未完成可以跨天继续，通关或认怂后再迎下一题。
 
 · 一次一局，不做成刷题工具箱
 · 离线也能玩，进度保存在本机
@@ -277,19 +303,29 @@ One puzzle. Sharp send-off.
 **Description（United States · Brainfool）**
 
 ```
-Brainfool is a minimalist daily puzzle: one active game at a time.
+Brainfool is a minimalist daily logic puzzle: one active brain game at a time.
 
-Open the app and get a board—Sudoku, Binary, Nonogram, or Slitherlink—chosen for you. Finish or bail, then get a sharp little send-off. Unfinished boards carry across days; the next puzzle arrives only after you clear or bail.
+Open the app and get a board—Sudoku, Takuzu (binary), Nonogram / Picross, or Slitherlink—chosen for you. Finish or bail, then get a sharp little send-off. Unfinished boards carry across days; the next puzzle arrives only after you clear or bail.
 
-· One game at a time—not an endless puzzle gym
+· One game at a time—not an endless brain-training gym
 · Fully offline; progress stays on your device
 · Difficulty quietly adapts—no badges, no mode picker
 · Streak shields, month calendar, and gallery keep the habit gentle
 
-No leaderboards, no friends list, no fill-in hints. Just this one game.
+No leaderboards, no friends list, no fill-in hints. Just this one logic puzzle.
 ```
 
-> **勿写：** 高难度 / 最难 / 无限关卡 / 排行榜 / 提示 / 会员福利。与产品红线冲突。
+#### 截图（转化 · 工具提示 3.2 → 10）
+
+ASC 截图建议顺序（竖屏真机、少字、第一张必须像「能玩」）：
+
+1. 盘面（数独或数绘，格线清晰）  
+2. 结果页毒舌 punchline（品牌记忆）  
+3. 月历四态 / 图鉴  
+4. Carry「继续」首页（跨夜未完成）  
+5. 可选：二进制或数回，证明四种玩法  
+
+> **勿写：** 高难度 / 最难 / 无限关卡 / 排行榜 / 提示 / 会员福利 / 官方智商测试。与产品红线冲突。
 
 ## Application constants (`constants/config.ts`)
 

@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>傻了么 Brainfool — 每日数独·数绘·逻辑益智，一次一局</title>
+  <meta name="description" content="傻了么（Brainfool）：每日逻辑益智 / brain puzzle。数独、Takuzu 二进制、Nonogram/Picross 数绘、Slitherlink 数回——一次一局；离线、无广告、无排行榜。玩完或认怂，毒舌收尾。" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <link rel="canonical" href="https://moyunzero.github.io/foolish-you/" />
+  <link rel="icon" href="./icon.png" type="image/png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="傻了么 · Brainfool — daily logic puzzles" />
+  <meta property="og:description" content="Sudoku, Nonogram/Picross, Takuzu, Slitherlink. One board a day. Offline. Sharp send-off." />
+  <meta property="og:url" content="https://moyunzero.github.io/foolish-you/" />
+  <meta property="og:image" content="https://moyunzero.github.io/foolish-you/icon.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Brainfool — daily logic puzzles" />
+  <meta name="twitter:description" content="Sudoku, Nonogram, Takuzu, Slitherlink. One brain puzzle a day. Offline, no ads." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Noto+Serif+SC:wght@600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0a0a0a;
+      --ink: #ffffff;
+      --body: #dadbdf;
+      --muted: #7d8187;
+      --hairline: #212327;
+      --accent: #ff7a17;
+      --accent-soft: #ffc285;
+      --glow: rgba(255, 122, 23, 0.18);
+      --font-display-zh: "Noto Serif SC", "Songti SC", serif;
+      --font-display-en: "Fraunces", Georgia, serif;
+      --font-body: "IBM Plex Sans", "PingFang SC", "Helvetica Neue", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--body);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    /* Atmosphere — not a flat slab */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 15% -10%, var(--glow), transparent 55%),
+        radial-gradient(ellipse 60% 40% at 90% 20%, rgba(255, 255, 255, 0.04), transparent 50%),
+        linear-gradient(180deg, #0c0c0c 0%, var(--bg) 40%, #070707 100%);
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.35;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+      mix-blend-mode: soft-light;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: min(1120px, 100%);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Top bar */
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.1rem 0 0.5rem;
+    }
+    .lang {
+      display: inline-flex;
+      gap: 0.15rem;
+      padding: 0.2rem;
+      border: 1px solid var(--hairline);
+      border-radius: 999px;
+      background: rgba(25, 25, 25, 0.65);
+    }
+    .lang button {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: 500 0.75rem/1 var(--font-body);
+      letter-spacing: 0.04em;
+      padding: 0.45rem 0.75rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang button[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--bg);
+    }
+    .top-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+    }
+    .top-link:hover { color: var(--accent-soft); }
+
+    /* Hero — one composition */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: end;
+      min-height: calc(100svh - 4.5rem);
+      padding: 1.5rem 0 2.5rem;
+    }
+    @media (min-width: 900px) {
+      .hero {
+        grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.9fr);
+        gap: 3rem;
+        align-items: center;
+        padding: 2rem 0 3rem;
+      }
+    }
+
+    .hero-copy { max-width: 34rem; }
+    .brand {
+      margin: 0 0 1rem;
+      font-family: var(--font-display-zh);
+      font-weight: 700;
+      font-size: clamp(3.4rem, 12vw, 5.75rem);
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+    }
+    [data-lang="en"] .brand {
+      font-family: var(--font-display-en);
+      font-size: clamp(3rem, 10vw, 5.2rem);
+      letter-spacing: -0.03em;
+    }
+    .brand em {
+      font-style: normal;
+      color: var(--accent);
+    }
+    .brand-sub {
+      display: block;
+      margin-top: 0.55rem;
+      font-family: var(--font-display-en);
+      font-weight: 500;
+      font-size: clamp(1rem, 2.4vw, 1.25rem);
+      letter-spacing: 0.02em;
+      color: var(--muted);
+    }
+    [data-lang="en"] .brand-sub {
+      font-family: var(--font-display-zh);
+    }
+
+    .headline {
+      margin: 0 0 0.75rem;
+      font-family: var(--font-display-zh);
+      font-weight: 600;
+      font-size: clamp(1.35rem, 3.5vw, 1.85rem);
+      line-height: 1.25;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+    [data-lang="en"] .headline {
+      font-family: var(--font-display-en);
+    }
+    .lede {
+      margin: 0 0 1.75rem;
+      color: var(--body);
+      font-size: 1.05rem;
+      max-width: 28rem;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.85rem 1.25rem;
+    }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 3rem;
+      padding: 0.75rem 1.35rem;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #1a0c00;
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: transform 0.2s ease, filter 0.2s ease, background 0.2s ease;
+    }
+    .cta:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+    .cta:active { transform: translateY(0); }
+    .cta-note {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    /* Phone plane */
+    .hero-visual {
+      position: relative;
+      justify-self: center;
+      width: min(100%, 320px);
+    }
+    @media (min-width: 900px) {
+      .hero-visual { width: min(100%, 360px); justify-self: end; }
+    }
+    .phone {
+      position: relative;
+      border-radius: 2rem;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #111;
+      box-shadow:
+        0 0 0 1px rgba(0, 0, 0, 0.5),
+        0 28px 60px rgba(0, 0, 0, 0.55),
+        0 0 80px var(--glow);
+      aspect-ratio: 9 / 19.5;
+    }
+    .phone img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: opacity 0.7s ease;
+    }
+    .phone img.is-dim { opacity: 0; pointer-events: none; }
+    .phone-caption {
+      position: absolute;
+      left: 0.85rem;
+      right: 0.85rem;
+      bottom: 0.85rem;
+      padding: 0.65rem 0.75rem;
+      border-radius: 0.75rem;
+      background: rgba(10, 10, 10, 0.78);
+      border: 1px solid rgba(255, 122, 23, 0.35);
+      backdrop-filter: blur(8px);
+      font-size: 0.82rem;
+      line-height: 1.35;
+      color: var(--accent-soft);
+      font-family: var(--font-display-zh);
+    }
+    [data-lang="en"] .phone-caption {
+      font-family: var(--font-display-en);
+    }
+
+    /* Motion */
+    .rise {
+      opacity: 0;
+      transform: translateY(14px);
+      animation: rise 0.8s ease forwards;
+    }
+    .rise-d1 { animation-delay: 0.08s; }
+    .rise-d2 { animation-delay: 0.18s; }
+    .rise-d3 { animation-delay: 0.3s; }
+    .rise-d4 { animation-delay: 0.42s; }
+    @keyframes rise {
+      to { opacity: 1; transform: none; }
+    }
+    .phone {
+      opacity: 0;
+      transform: translateY(22px) rotate(1.2deg);
+      animation: phone-in 1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+    }
+    @keyframes phone-in {
+      to { opacity: 1; transform: none; }
+    }
+
+    /* One job: what it is / isn't */
+    .strip {
+      border-top: 1px solid var(--hairline);
+      padding: 3.25rem 0 3.5rem;
+    }
+    .strip h2 {
+      margin: 0 0 0.75rem;
+      font-family: var(--font-display-zh);
+      font-size: clamp(1.4rem, 3vw, 1.85rem);
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      font-weight: 600;
+    }
+    [data-lang="en"] .strip h2 {
+      font-family: var(--font-display-en);
+    }
+    .seo-line {
+      margin: 0 0 1.5rem;
+      max-width: 36rem;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+    .lines {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 0;
+      max-width: 38rem;
+    }
+    .lines li {
+      padding: 0.95rem 0;
+      border-bottom: 1px solid var(--hairline);
+      font-size: 1.05rem;
+      color: var(--body);
+    }
+    .lines li strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .lines li span {
+      color: var(--muted);
+    }
+
+    .close {
+      border-top: 1px solid var(--hairline);
+      padding: 3rem 0 2.5rem;
+      text-align: left;
+    }
+    .close p {
+      margin: 0 0 1.25rem;
+      max-width: 28rem;
+      font-size: 1.15rem;
+      color: var(--ink);
+      font-family: var(--font-display-zh);
+    }
+    [data-lang="en"] .close p {
+      font-family: var(--font-display-en);
+    }
+
+    footer {
+      border-top: 1px solid var(--hairline);
+      padding: 1.5rem 0 2.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    footer a:hover { color: var(--accent-soft); }
+
+    [hidden] { display: none !important; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .rise, .phone { animation: none; opacity: 1; transform: none; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body data-lang="zh">
+  <div class="wrap">
+    <header class="top">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" id="btn-zh" aria-pressed="true">中文</button>
+        <button type="button" id="btn-en" aria-pressed="false">EN</button>
+      </div>
+      <a class="top-link" href="./privacy.html" data-i18n="navPrivacy">隐私</a>
+    </header>
+
+    <main>
+      <section class="hero" aria-label="Hero">
+        <div class="hero-copy">
+          <h1 class="brand rise">
+            <span data-i18n="brand">傻了么</span><em>?</em>
+            <span class="brand-sub" data-i18n="brandSub">Brainfool</span>
+          </h1>
+          <p class="headline rise rise-d1" data-i18n="headline">每天一题逻辑益智。收尾有点损。</p>
+          <p class="lede rise rise-d2" data-i18n="lede">
+            打开就开局：数独、二进制（Takuzu）、数绘（Nonogram / Picross）、数回（Slitherlink）里随机一题。离线、无广告、无排行榜。玩完或认怂——主持人会念一句。
+          </p>
+          <div class="cta-row rise rise-d3">
+            <a
+              class="cta"
+              href="https://apps.apple.com/app/id6770218110"
+              data-i18n="cta"
+            >免费下载 · App Store</a>
+            <span class="cta-note" data-i18n="ctaNote">iOS · Android 还在路上</span>
+          </div>
+        </div>
+
+        <div class="hero-visual rise rise-d4">
+          <div class="phone" aria-hidden="true">
+            <img id="shot-board" src="./hero-board.png" alt="" width="390" height="844" />
+            <img id="shot-roast" class="is-dim" src="./hero-roast.png" alt="" width="390" height="844" />
+            <div class="phone-caption" id="roast-line" data-i18n="roastSample">就问还有谁？今天没傻！</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="strip">
+        <h2 data-i18n="stripTitle">故意做成这样</h2>
+        <p class="seo-line rise" data-i18n="seoLine">
+          给想玩 daily logic puzzles / brain games、又不想被脑力训练营催作业的人。
+        </p>
+        <ul class="lines">
+          <li>
+            <strong data-i18n="l1a">一次一局。</strong>
+            <span data-i18n="l1b">不是关卡海，不用挑今天玩哪一关。</span>
+          </li>
+          <li>
+            <strong data-i18n="l2a">没填完也能跨夜。</strong>
+            <span data-i18n="l2b">通关或认怂后，才迎下一题。</span>
+          </li>
+          <li>
+            <strong data-i18n="l3a">进度只在你手机里。</strong>
+            <span data-i18n="l3b">地铁里没网也能玩。</span>
+          </li>
+          <li>
+            <strong data-i18n="l4a">不做排行榜、好友、会员墙。</strong>
+            <span data-i18n="l4b">结束就一句人话（偶尔损一点）。</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="close">
+        <p data-i18n="close">两分钟够试一局。要是觉得别扭，回来吐槽也行。</p>
+        <a class="cta" href="https://apps.apple.com/app/id6770218110" data-i18n="cta2">去 App Store</a>
+      </section>
+    </main>
+
+    <footer>
+      <span data-i18n="footer">傻了么 · 个人开发</span>
+      <nav>
+        <a href="./privacy.html" data-i18n="navPrivacy2">隐私政策</a>
+        ·
+        <a href="https://github.com/moyunzero/foolish-you">GitHub</a>
+        ·
+        <a href="https://github.com/moyunzero/foolish-you/issues" data-i18n="navSupport">反馈</a>
+      </nav>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var copy = {
+        zh: {
+          navPrivacy: "隐私",
+          brand: "傻了么",
+          brandSub: "Brainfool",
+          headline: "每天一题逻辑益智。收尾有点损。",
+          lede: "打开就开局：数独、二进制（Takuzu）、数绘（Nonogram / Picross）、数回（Slitherlink）里随机一题。离线、无广告、无排行榜。玩完或认怂——主持人会念一句。",
+          cta: "免费下载 · App Store",
+          ctaNote: "iOS · Android 还在路上",
+          roastSample: "就问还有谁？今天没傻！",
+          stripTitle: "故意做成这样",
+          seoLine: "给想玩 daily logic puzzles / brain games、又不想被脑力训练营催作业的人。",
+          l1a: "一次一局。",
+          l1b: "不是关卡海，不用挑今天玩哪一关。",
+          l2a: "没填完也能跨夜。",
+          l2b: "通关或认怂后，才迎下一题。",
+          l3a: "进度只在你手机里。",
+          l3b: "地铁里没网也能玩。",
+          l4a: "不做排行榜、好友、会员墙。",
+          l4b: "结束就一句人话（偶尔损一点）。",
+          close: "两分钟够试一局。要是觉得别扭，回来吐槽也行。",
+          cta2: "去 App Store",
+          footer: "傻了么 · 个人开发",
+          navPrivacy2: "隐私政策",
+          navSupport: "反馈",
+          title: "傻了么 Brainfool — 每日数独·数绘·逻辑益智，一次一局",
+          roasts: [
+            "就问还有谁？今天没傻！",
+            "认输，但不认命。",
+            "今日智商：离线模式。",
+            "傻得有性格！"
+          ]
+        },
+        en: {
+          navPrivacy: "Privacy",
+          brand: "Brainfool",
+          brandSub: "傻了么",
+          headline: "Daily logic puzzles. Sharp send-off.",
+          lede: "One brain puzzle a day—Sudoku, Takuzu, Nonogram / Picross, or Slitherlink. Offline. No ads. No ranks. Finish or bail, then a slightly mean host line.",
+          cta: "Free on the App Store",
+          ctaNote: "iOS · Android not out yet",
+          roastSample: "Silly, but with personality.",
+          stripTitle: "Built this way on purpose",
+          seoLine: "For people who want logic puzzles and brain games—not a brain-training homework app.",
+          l1a: "One active game.",
+          l1b: "Not a level farm. No “which puzzle today?”",
+          l2a: "Unfinished carries overnight.",
+          l2b: "Next board only after you clear or bail.",
+          l3a: "Progress stays on your phone.",
+          l3b: "Works on the subway with no signal.",
+          l4a: "No leaderboards, friends, or paywall.",
+          l4b: "Just a human line at the end (sometimes sharp).",
+          close: "Two minutes is enough for a try. If something feels off, tell me.",
+          cta2: "Get it on the App Store",
+          footer: "Brainfool · indie",
+          navPrivacy2: "Privacy",
+          navSupport: "Feedback",
+          title: "Brainfool — Sudoku, Nonogram, daily logic puzzles",
+          roasts: [
+            "Silly, but with personality.",
+            "Brain buffering… try again tomorrow.",
+            "You surrendered. Pride didn’t.",
+            "Clean win. No silly badge today."
+          ]
+        }
+      };
+
+      var lang = "zh";
+      var roastIdx = 0;
+      var body = document.body;
+      var board = document.getElementById("shot-board");
+      var roast = document.getElementById("shot-roast");
+      var roastLine = document.getElementById("roast-line");
+      var btnZh = document.getElementById("btn-zh");
+      var btnEn = document.getElementById("btn-en");
+
+      function apply(next) {
+        lang = next;
+        body.setAttribute("data-lang", lang);
+        document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+        btnZh.setAttribute("aria-pressed", lang === "zh" ? "true" : "false");
+        btnEn.setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+        var t = copy[lang];
+        document.title = t.title;
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          var key = el.getAttribute("data-i18n");
+          if (t[key] != null) el.textContent = t[key];
+        });
+        roastLine.textContent = t.roasts[roastIdx % t.roasts.length];
+      }
+
+      btnZh.addEventListener("click", function () { apply("zh"); });
+      btnEn.addEventListener("click", function () { apply("en"); });
+
+      // Alternate board ↔ result every few seconds (product loop, not decoration)
+      var showRoast = false;
+      function tickShots() {
+        showRoast = !showRoast;
+        board.classList.toggle("is-dim", showRoast);
+        roast.classList.toggle("is-dim", !showRoast);
+        if (showRoast) {
+          roastIdx += 1;
+          var lines = copy[lang].roasts;
+          roastLine.textContent = lines[roastIdx % lines.length];
+        }
+      }
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        setInterval(tickShots, 4200);
+      }
+
+      // Prefer EN if browser is clearly English
+      if (/^en\b/i.test(navigator.language || "")) {
+        apply("en");
+      }
+    })();
+  </script>
+</body>
+</html>
