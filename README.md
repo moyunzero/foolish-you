@@ -2,18 +2,18 @@
 
 **English** | [简体中文](./README.zh-CN.md)
 
-> A minimalist **daily puzzle** app. Open it once a day and the app hands you exactly one randomly assigned puzzle — **Sudoku**, **Binary (Takuzu/Binairo)**, **Nonogram (Picross)**, or **Slitherlink** — then closes the loop with a sharp-tongued one-liner. New puzzle at local midnight.
+> A minimalist **daily puzzle** app. Open it and the app hands you exactly one randomly assigned puzzle — **Sudoku**, **Binary (Takuzu/Binairo)**, **Nonogram (Picross)**, or **Slitherlink** — then closes the loop with a sharp-tongued one-liner. Still one assigned game at a time; an unfinished board can **carry across local midnight** until you clear or bail, then the next day opens.
 
 <p>
-  <img alt="version" src="https://img.shields.io/badge/version-2.5.0-blue" />
+  <img alt="version" src="https://img.shields.io/badge/version-2.7.0-blue" />
   <img alt="platform" src="https://img.shields.io/badge/platform-iOS%20%7C%20Android-lightgrey" />
   <img alt="expo" src="https://img.shields.io/badge/Expo-SDK%2054-000020?logo=expo" />
-  <img alt="tests" src="https://img.shields.io/badge/tests-529%20passing-success" />
+  <img alt="tests" src="https://img.shields.io/badge/tests-1131%20passing-success" />
 </p>
 
-No social feeds, no leaderboards, no fill-in hints — just **today's one game**.
+No social feeds, no leaderboards, no fill-in hints — just **today's one game** (with cross-midnight carry when you left it open).
 
-**iOS App Store:** Live [`2.5.0`](https://apps.apple.com/app/id6770218110) (Content Depth + Adaptive Mastery). Android (Google Play) is not published yet.
+**iOS App Store:** Repo marketing version **`2.7.0`** (Carry). Store listing still shows live [`2.5.0`](https://apps.apple.com/app/id6770218110) until the update clears review. Android (Google Play) is not published yet.
 
 **For AI / contributors:** production invariants and layer rules live in [`AGENTS.md`](./AGENTS.md); verification, code review, and manual QA checklists in [`docs/DEVELOPMENT.md`](./docs/DEVELOPMENT.md) and [`docs/TESTING.md`](./docs/TESTING.md); the GSD workflow in [`CLAUDE.md`](./CLAUDE.md).
 
@@ -41,13 +41,13 @@ No social feeds, no leaderboards, no fill-in hints — just **today's one game**
 
 | Capability | Description |
 |------------|-------------|
-| Daily puzzle | Game type and board are derived from the local calendar day + a seed; reopening the same day is deterministic |
-| Sudoku | Standard 9×9, conflict highlighting, complete / surrender |
-| Binary | 8×8, four `0`s and four `1`s per row and column, no triples, no duplicate rows/columns |
-| Nonogram | 8×8 Picross with row/column clues, validated on completion, pattern revealed on the result screen |
-| Slitherlink | 7×7 single closed loop on edges, conflict highlighting, loop revealed on the result screen |
+| Daily puzzle | Game type and board are derived from the local calendar day + a seed; reopening the same opening day is deterministic |
+| Sudoku | Standard 9×9, conflict highlighting, pencil notes (same day), complete / surrender |
+| Binary | 8×8, four `0`s and four `1`s per row and column, no triples, no duplicate rows/columns; drag-fill |
+| Nonogram | 8×8 Picross with row/column clues, drag-fill, validated on completion, pattern revealed on the result screen |
+| Slitherlink | 7×7 single closed loop on edges, larger edge hit targets, conflict highlighting, loop revealed on the result screen |
 | Offline-first | Puzzles are generated and validated on-device; no network required |
-| Persistence | Today's state is saved to AsyncStorage; resume after force-quit |
+| Persistence | Active board saved to AsyncStorage; resume after force-quit; unfinished `playing` boards **carry across midnight** until clear/bail |
 | Result screen | Randomized humorous copy + Reanimated entrance animations + "come back tomorrow" |
 | Session timer | `MM:SS` elapsed time; foreground/background and system-clock correction (no backward jumps) |
 | Rules sheet | A `?` next to the game title opens the how-to-play modal |
@@ -65,7 +65,10 @@ No social feeds, no leaderboards, no fill-in hints — just **today's one game**
 | **v2.1** Month gallery | "Generate this month's gallery" → portrait PNG shared via the system sheet |
 | **v2.2** Gentle growth | Result “recent streak” line + calendar growth summary; never-negative tone |
 | **v2.3** Same-type smoother | Extra positive result line when the same puzzle type feels clearly faster (sample + median gate); no speed PK |
-| **v2.4** Sunday Special | Sunday ritual greeting on the game screen + warmer Sunday result copy; Nonogram pattern pool expanded (~3×); still one puzzle a day |
+| **v2.4** Sunday Special | Sunday ritual greeting on the game screen + warmer Sunday result copy; Nonogram pattern pool expanded; still one puzzle at a time |
+| **v2.5** Content + Mastery | Clearer week-rhythm bands; Nonogram library to 120; per-type Adaptive Mastery + local avoid-repeat (`2.5.0` live) |
+| **v2.6** Host-Crafted Feel | Undo; Sudoku notes; drag-fill; first-meet skippable demos; light haptics; brief board signature on clear/bail |
+| **v2.7** Carry | Unfinished board keeps across calendar days (`shouldKeepOnHydrate`); clear or bail before the next daily mints; carry-aware CTA / reminder / push copy |
 
 **Out of scope:** accounts/login, a personal **stats dashboard** (the summary is merged into the calendar), fill-in hints, social/leaderboards/friends (see the [Roadmap](#roadmap)).
 
@@ -160,13 +163,13 @@ foolish-you/
 1. **Launch** → `DailyGameContext` loads or creates today's record (`dateKey` + `seed` + `gameType` + board).
 2. **Selection** → `lib/puzzles/dailySelectorSafe.ts` (solvability check + fallback when needed) stably randomizes across Sudoku / Binary / Nonogram / Slitherlink from the date seed and generates a solvable board.
 3. **Play** → `app/game.tsx` renders the matching grid and footer by `gameType`; progress is debounced to local storage.
-4. **End** → complete or surrender → `app/result.tsx` shows copy and animations; a new game starts automatically once `dateKey` changes the next day.
+4. **End / Carry** → complete or surrender → `app/result.tsx` shows copy and animations. While status stays `playing`, hydrate **keeps** the board across midnight (`lib/daily/carryState.ts`); only after a terminal outcome (or a fresh install with no keep) does the next calendar day mint a new puzzle.
 
 ---
 
 ## Development Tools
 
-In development (`__DEV__`), a **dev panel** on the home screen lets you regenerate today, force a game type, and preview locales via the **settings placeholder**. See `constants/dev.ts`.
+In development (`__DEV__`), a **dev panel** on the home screen lets you regenerate today, force a game type, inject streak/shield scenarios, advance a fake next day (Carry QA), and preview locales via the **settings placeholder**. See `constants/dev.ts` / `components/dev/DevToolsPanel.tsx`.
 
 ```ts
 // constants/dev.ts
@@ -183,7 +186,7 @@ Release builds never include this panel.
 npm test
 ```
 
-Coverage: date utilities, RNG, daily and safe selection, Sudoku/Binary/Nonogram/Slitherlink generation and validation, storage migration/recovery, completion history, recap and stats, rating thresholds, streaks, i18n (incl. `en-smoke`), and context/screen RTL — **476** tests. Plus `npm run test:migration` golden samples. UI animations and on-device layout are covered by manual QA.
+Coverage: date utilities, RNG, daily and safe selection, Sudoku/Binary/Nonogram/Slitherlink generation and validation, storage migration/recovery, Carry hydrate keep, mastery / avoid-repeat, completion history, recap and stats, rating thresholds, streaks, notifications, i18n (incl. `en-smoke`), and context/screen RTL — **1131** tests. Plus `npm run test:migration` golden samples. UI animations and on-device layout are covered by manual QA.
 
 ---
 
@@ -201,7 +204,7 @@ npm run build:preview:ios
 npm run build:preview:android
 ```
 
-`app.json` configures the app name **傻了么**, bundle ID `com.moyunzero.foolish-you`, and a dark UI. Marketing version **`2.5.0`** is live on the App Store (EAS `production`). Retention KPIs are read from App Store Connect Analytics — there is no third-party analytics SDK in the app.
+`app.json` configures the app name **傻了么**, bundle ID `com.moyunzero.foolish-you`, and a dark UI. Marketing version in-repo is **`2.7.0`** (EAS `production`; `ios.buildNumber` auto-increments). Store What's New / ASO copy: [`docs/CONFIGURATION.md`](./docs/CONFIGURATION.md). Retention KPIs are read from App Store Connect Analytics — there is no third-party analytics SDK in the app.
 
 ---
 
@@ -212,7 +215,7 @@ npm run build:preview:android
 ### Design Constitution (hard lines · non-negotiable)
 
 - **Offline-first:** `dateKey + seed` determines the board; never fetched remotely.
-- **One game a day:** never becomes "three puzzles a day" — the tension comes from uniqueness.
+- **One game at a time:** never becomes "three puzzles a day" — uniqueness stays; Carry only lets an unfinished board continue past midnight.
 - **Won't build:** leaderboards, friends, IM, IAP, ads, hint buttons, shields stacking beyond 2.
 - **Sharp humor** is the brand moat; every line of copy must clear that bar.
 
@@ -222,7 +225,7 @@ npm run build:preview:android
 |-------|----|----|-----|--------|------------------|
 | v1.0 (shipped baseline) | — | — | — | live | 0% (no entry) |
 | v1.1 target (≈ 3 mo) | 32% | 12% | 5% | ≥ 4.4 | ≥ 3% |
-| **Current v2.5 (`2.5.0` live)** | TBD (ASC) | TBD (ASC) | TBD (ASC) | ≥ 4.5 target | ≥ 5% target |
+| **Current v2.7 (`2.7.0` shipping; store may still show `2.5.0`)** | TBD (ASC) | TBD (ASC) | TBD (ASC) | ≥ 4.5 target | ≥ 5% target |
 | Post-v2.0 (≈ 6 mo) | **35%+** | **15%+** | **7%+** | **≥ 4.5** | ≥ 5% |
 | 12-month target | 38% | 18% | 9% | 4.6 | 7% |
 
@@ -241,6 +244,8 @@ npm run build:preview:android
 | **v2.3** | **Live** (`2.3.0`) | ✅ Same-type smoother easter egg: extra positive result line when same puzzle type feels clearly faster; rhythm-first; never-negative | Vertical mastery without speed PK |
 | **v2.4** | **Live** (`2.4.1`) | ✅ Sunday Special + ✅ Nonogram expansion; ✅ Composition polish; Content Depth (week-rhythm bands + Nonogram 120) shipped in `2.5.0` | Sunday ritual (D7) + fill thinnest content gap + host-crafted play chrome |
 | **v2.5** | **Live** (`2.5.0`) | ✅ Content Depth (week rhythm + Nonogram 120) + ✅ Adaptive Mastery (per-type mastery tiers, local avoid-repeat); 5th type still deferred | Personal difficulty fit without badges · honest board-drift disclosure |
+| **v2.6** | In `2.7.0` binary (Feel) | ✅ Undo / Sudoku notes / drag-fill / first-meet demos / haptics / board signature; no board-drift vs `2.5.0` | Host-crafted feel without changing daily boards |
+| **v2.7** | **Shipping** (`2.7.0`) | ✅ Carry: unfinished `playing` keeps across midnight; clear/bail then next daily; carry-aware CTA / reminder / push; no board-drift vs `2.6.x` | Reduce abandon from unfinished overnight boards |
 | **v3.0** | Parked | QR backup/restore (progress + streak + calendar); optional Android ship in same cycle | Device transfer without accounts |
 | **v3.1** | Planned | **Year in 傻了么** annual long-image (reuse month gallery pipeline) | Wrapped-style share; schedule before Q4 |
 | **v4.0** | Planned | Anonymous challenge codes (“play my day”); optional aggregate social proof | Conversation without friend list |
@@ -257,7 +262,7 @@ Full decision rationale, A/B designs, and trade-offs are in `.planning/ROADMAP.m
 2. The game header `GameScreenHeader` shows the date, session time, type title, streak subline (`streakLine`), and an optional shield/recall subline (`GameStreakSubline` — shield and missed-yesterday are mutually exclusive).
 3. Fill the board, then tap **Complete** in the footer (`GameScreenFooter`) → on a valid solution you reach the result screen; **surrender** does not count toward the streak.
 4. On the result screen you can tap **Copy recap** (requires a valid `playState`; if the board was stripped during recovery, only copy and stats are shown).
-5. A new puzzle loads automatically once the local `dateKey` changes the next day.
+5. If you leave the board unfinished, the next calendar day **resumes that board** (Carry). A new puzzle mints only after complete/surrender (or when there is nothing to keep).
 
 ### Streaks & shields (win-gated)
 

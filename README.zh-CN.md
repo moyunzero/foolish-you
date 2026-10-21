@@ -2,18 +2,18 @@
 
 [English](./README.md) | **简体中文**
 
-> 一款极简的**每日益智**移动应用：每天打开，系统会在 **数独**、**8×8 二进制谜题（Takuzu / Binairo）**、**8×8 数绘（Nonogram / Picross）** 与 **7×7 数回（Slitherlink）** 中随机分配一局。玩完或认怂后，用带点毒舌的文案收尾；第二天 0 点自动换新题。
+> 一款极简的**每日益智**移动应用：打开后，系统会在 **数独**、**8×8 二进制谜题（Takuzu / Binairo）**、**8×8 数绘（Nonogram / Picross）** 与 **7×7 数回（Slitherlink）** 中随机分配一局。玩完或认怂后，用带点毒舌的文案收尾。仍是一次一局；未完成的盘面可**跨过本地 0 点继续**，通关或认怂后再迎下一题。
 
 <p>
-  <img alt="version" src="https://img.shields.io/badge/version-2.5.0-blue" />
+  <img alt="version" src="https://img.shields.io/badge/version-2.7.0-blue" />
   <img alt="platform" src="https://img.shields.io/badge/platform-iOS%20%7C%20Android-lightgrey" />
   <img alt="expo" src="https://img.shields.io/badge/Expo-SDK%2054-000020?logo=expo" />
-  <img alt="tests" src="https://img.shields.io/badge/tests-529%20passing-success" />
+  <img alt="tests" src="https://img.shields.io/badge/tests-1131%20passing-success" />
 </p>
 
-无社交、无排行榜、无填格提示——专注「今天这一局」。
+无社交、无排行榜、无填格提示——专注「这一局」（未完成时可跨夜续玩）。
 
-**iOS App Store：** 线上 [`2.5.0`](https://apps.apple.com/app/id6770218110)（内容加深 + Adaptive Mastery）。Android Google Play 尚未发布。
+**iOS App Store：** 仓库营销版本 **`2.7.0`**（Carry）。商店页目前仍显示线上 [`2.5.0`](https://apps.apple.com/app/id6770218110)，待更新过审后切换。Android Google Play 尚未发布。
 
 **给 AI / 协作者：** 生产约束与分层规则见 [`AGENTS.md`](./AGENTS.md)；验证、CR、手测清单见 [`docs/DEVELOPMENT.md`](./docs/DEVELOPMENT.md) 与 [`docs/TESTING.md`](./docs/TESTING.md)；GSD 工作流见 [`CLAUDE.md`](./CLAUDE.md)。
 
@@ -41,13 +41,13 @@
 
 | 能力 | 说明 |
 |------|------|
-| 每日一题 | 按本地自然日 + 种子确定题型与盘面，同一天多次打开内容一致 |
-| 数独 | 9×9 标准数独，冲突高亮，完成 / 认怂 |
-| 二进制谜题 | 8×8，每行每列各 4 个 0 与 4 个 1，禁止三连、行列不重复 |
-| 数绘 | 8×8 Nonogram，行列提示填格，完成后校验，结果页揭示图案 |
-| 数回 | 7×7 Slitherlink，点边画闭合单环，冲突高亮，结果页揭示回路 |
+| 每日一题 | 按本地自然日 + 种子确定题型与盘面；同一开局日多次打开内容一致 |
+| 数独 | 9×9 标准数独，冲突高亮，候选笔记（当日保留），完成 / 认怂 |
+| 二进制谜题 | 8×8，每行每列各 4 个 0 与 4 个 1，禁止三连、行列不重复；支持拖填 |
+| 数绘 | 8×8 Nonogram，行列提示填格，支持拖填，完成后校验，结果页揭示图案 |
+| 数回 | 7×7 Slitherlink，点边画闭合单环，边线热区更大，冲突高亮，结果页揭示回路 |
 | 离线优先 | 谜题在设备端生成与校验，无需联网 |
-| 进度持久化 | AsyncStorage 保存今日状态，杀进程后可续玩 |
+| 进度持久化 | AsyncStorage 保存进行中盘面；杀进程可续玩；未完成的 `playing` 可**跨 0 点 Carry**，直至通关/认怂 |
 | 结果页 | 随机搞笑文案 + Reanimated 入场动效、「明天再来」提示 |
 | 本局计时 | 游戏页显示 `MM:SS` 用时；前后台切换与系统时间校正（防计时回跳） |
 | 规则说明 | 游戏页标题旁 `?` 弹窗查看玩法 |
@@ -65,7 +65,10 @@
 | **v2.1** 月度图鉴 | 月历底「生成本月图鉴」→ 竖版 PNG 系统分享 |
 | **v2.2** 温和成长 | 结果页近况行 + 月历成长摘要；永不负反馈 |
 | **v2.3** 同类更顺 | 同玩法明显更快时结果页多一句正向彩蛋（样本 + 中位数门槛）；不做速度 PK |
-| **v2.4** 周日特辑 | 周日游戏页仪式感问候 + 更有约会感的结果文案；数绘图案库大幅扩充；仍一天一局 |
+| **v2.4** 周日特辑 | 周日游戏页仪式感问候 + 更有约会感的结果文案；数绘图案库大幅扩充；仍一次一局 |
+| **v2.5** 内容 + 掌握度 | 更清晰的周节奏难度带；数绘库至 120；分题型 Adaptive Mastery + 本机去重（`2.5.0` 已上架） |
+| **v2.6** Host-Crafted Feel | 撤销、数独笔记、拖填、首遇可跳过演示、轻触感、通关/认怂时的招牌微反馈 |
+| **v2.7** Carry | 未完成盘面跨自然日保留（`shouldKeepOnHydrate`）；通关或认怂后再铸新日题；Carry 感知的 CTA / 提醒 / 推送文案 |
 
 **仍不包含：** 登录账号、**个人统计 Dashboard**（摘要已合并进月历）、填格提示、社交/排行榜/好友（见 [版本与规划](#版本与规划)）。
 
@@ -160,13 +163,13 @@ foolish-you/
 1. **启动** → `DailyGameContext` 读取或创建「今日档案」（`dateKey` + `seed` + `gameType` + 盘面）。
 2. **选题** → `lib/puzzles/dailySelectorSafe.ts`（可解性校验 + 必要时 fallback）根据日期种子在数独 / 二进制 / 数绘 / 数回间稳定随机，并生成可解盘面。
 3. **游玩** → `app/game.tsx` 根据 `gameType` 渲染对应网格与底栏；进度防抖写入本地。
-4. **结束** → 完成或认怂 → `app/result.tsx` 展示文案与动效；次日 `dateKey` 变化后自动新局。
+4. **结束 / Carry** → 完成或认怂 → `app/result.tsx` 展示文案与动效。只要状态仍是 `playing`，跨过 0 点 hydrate 仍**保留**该盘（`lib/daily/carryState.ts`）；仅在终局（或无可保留快照）后，下一自然日才铸新题。
 
 ---
 
 ## 开发调试
 
-开发模式下（`__DEV__`）可在首页使用 **开发者面板**（重开今日、强制题型、**设置占位**预览语言等），配置见 `constants/dev.ts`。
+开发模式下（`__DEV__`）可在首页使用 **开发者面板**（重开今日、强制题型、注入连签/护盾场景、假下一天做 Carry QA、**设置占位**预览语言等），见 `constants/dev.ts` / `components/dev/DevToolsPanel.tsx`。
 
 ```ts
 // constants/dev.ts
@@ -183,7 +186,7 @@ export const DEV_FORCE_GAME_TYPE: GameType | null = 'sudoku'; // null = 与线�
 npm test
 ```
 
-当前覆盖：日期工具、RNG、每日选题与 safe 选题、数独/二进制/数绘/数回生成与校验、存储迁移/恢复、完成历史、战报与统计、评分门槛、连签、i18n（含 `en-smoke`）、Context 与主要屏幕 RTL（**476** 项）。另含 `npm run test:migration` 迁移黄金样例。UI 动效与真机布局以手测为主。
+当前覆盖：日期工具、RNG、每日选题与 safe 选题、数独/二进制/数绘/数回生成与校验、存储迁移/恢复、Carry hydrate 保留、掌握度/去重、完成历史、战报与统计、评分门槛、连签、通知、i18n（含 `en-smoke`）、Context 与主要屏幕 RTL（**1131** 项）。另含 `npm run test:migration` 迁移黄金样例。UI 动效与真机布局以手测为主。
 
 ---
 
@@ -201,7 +204,7 @@ npm run build:preview:ios
 npm run build:preview:android
 ```
 
-`app.json` 中已配置应用名 **傻了么**、Bundle ID `com.moyunzero.foolish-you`、深色界面。营销版本 **`2.5.0`** 已在 App Store 上架（EAS `production`）；留存 KPI 见 App Store Connect Analytics（应用内无第三方 analytics SDK）。
+`app.json` 中已配置应用名 **傻了么**、Bundle ID `com.moyunzero.foolish-you`、深色界面。仓库营销版本为 **`2.7.0`**（EAS `production`；`ios.buildNumber` 自动递增）。商店更新说明 / ASO 文案见 [`docs/CONFIGURATION.md`](./docs/CONFIGURATION.md)。留存 KPI 见 App Store Connect Analytics（应用内无第三方 analytics SDK）。
 
 ---
 
@@ -212,7 +215,7 @@ npm run build:preview:android
 ### 设计宪法（红线 · 不可破）
 
 - **离线优先**：`dateKey + seed` 决定盘面，永不远程下发
-- **一天一局**：不变成「每日 3 题」，今天的张力来自唯一性
+- **一次一局**：不变成「每日 3 题」——唯一性仍在；Carry 只允许未完成盘面跨过 0 点继续
 - **不做**：排行榜、好友、IM、IAP、广告、提示按钮、可堆叠超过 2 的护盾
 - **毒舌幽默**是品牌护城河，所有文案都要过这一关
 
@@ -222,7 +225,7 @@ npm run build:preview:android
 |------|----|----|-----|------|----------------|
 | v1.0（已上架基线） | — | — | — | 已公测 | 0%（无入口） |
 | v1.1 目标（≈ 3 月） | 32% | 12% | 5% | ≥ 4.4 | ≥ 3% |
-| **当前 v2.5（`2.5.0` 已上架）** | 待 ASC | 待 ASC | 待 ASC | 目标 ≥ 4.5 | 目标 ≥ 5% |
+| **当前 v2.7（`2.7.0` 待发；商店可能仍显示 `2.5.0`）** | 待 ASC | 待 ASC | 待 ASC | 目标 ≥ 4.5 | 目标 ≥ 5% |
 | v2.0 后 ≈ 6 月 | **35%+** | **15%+** | **7%+** | **≥ 4.5** | ≥ 5% |
 | 12 月目标 | 38% | 18% | 9% | 4.6 | 7% |
 
@@ -241,6 +244,8 @@ npm run build:preview:android
 | **v2.3** | **已上架**（`2.3.0`） | ✅ 同类更顺彩蛋：同玩法明显更快时多一句正向彩蛋；节奏优先；永不负反馈 | 纵向掌控感，不做速度 PK |
 | **v2.4** | **已上架**（`2.4.1`） | ✅ 周日特辑 + ✅ 数绘扩充；✅ Composition 版式；内容加深（周节奏 + 数绘 120）已随 `2.5.0` 上架 | 周日约会感（D7）+ 补内容短板 + 主持感版式 |
 | **v2.5** | **已上架**（`2.5.0`） | ✅ 内容加深（周节奏 + 数绘 120）+ ✅ Adaptive Mastery（分题型掌握度档 + 本机去重）；第五玩法仍挂起 | 无徽章的个人难度适配 · 诚实披露未玩日期可能变盘 |
+| **v2.6** | 随 `2.7.0` 二进制（Feel） | ✅ 撤销 / 数独笔记 / 拖填 / 首遇演示 / 触感 / 招牌微反馈；相对 `2.5.0` 无变盘 | 主持感手感，不改日题盘面 |
+| **v2.7** | **待发**（`2.7.0`） | ✅ Carry：未完成 `playing` 跨 0 点保留；通关/认怂后再铸新日题；Carry 感知 CTA / 提醒 / 推送；相对 `2.6.x` 无变盘 | 降低隔夜未完成导致的放弃 |
 | **v3.0** | 挂起 | QR 备份/恢复（进度 + 连签 + 月历）；可与 Android 首发同周期 | 换机无账号 |
 | **v3.1** | 规划中 | **Year in 傻了么** 年终长图（复用月度图鉴管线） | Wrapped 式传播；Q4 前排期 |
 | **v4.0** | 规划中 | 匿名挑战码（「来玩我那天」）；可选聚合社交证明 | 朋友间话题，无好友列表 |
@@ -257,7 +262,7 @@ npm run build:preview:android
 2. 游戏页顶栏 `GameScreenHeader` 显示日期、本局用时、题型标题、连签副文案（`streakLine`），以及可选的护盾/召回副行（`GameStreakSubline`，护盾生效与昨日错过互斥）。
 3. 填完盘面后点底栏 **完成今日**（`GameScreenFooter`）→ 校验通过则进入结果页；**认怂**不计入连签。
 4. 结果页可点 **拷贝战报**（需保留有效 `playState`；恢复后若棋盘已剥离则仅展示文案与统计）。
-5. 次日本地 `dateKey` 变更后自动换新题。
+5. 若盘面未完成，下一自然日会**续玩同一局**（Carry）。仅在通关/认怂（或无可保留快照）后才会铸新题。
 
 ### 连签与护盾（通关入账）
 

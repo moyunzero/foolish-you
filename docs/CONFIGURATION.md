@@ -244,8 +244,8 @@ Public privacy policy URL (configure in App Store Connect): `constants/legal.ts`
 
 ### App Store · 产品页文案（ASO 轻改 · 待粘贴）
 
-**目的：** 去掉「高难度」硬预期，对齐一天一局 + 毒舌仪式 + 静默自适应（2.5）；不承诺多题/排行/提示。  
-**操作：** App Store Connect → App 信息 → 本地化（中国区 / 美国区）→ 副标题 + 描述。通常**不需**重新提审二进制；若 ASC 要求随版本元数据提交，挂下一次小版本即可。
+**目的：** 去掉「高难度」硬预期，对齐一次一局 + Carry + 毒舌仪式 + 静默自适应；不承诺多题/排行/提示。  
+**操作：** App Store Connect → App 信息 → 本地化（中国区 / 美国区）→ 副标题 + 描述。通常**不需**重新提审二进制；若 ASC 要求随版本元数据提交，建议挂 `2.7.0`。
 
 **副标题（≤30 字 · 中国区）**
 
@@ -262,34 +262,34 @@ One puzzle. Sharp send-off.
 **描述（中国区 · 替换「高难度」版）**
 
 ```
-傻了么是一款极简的每日益智游戏：每天只开一局。
+傻了么是一款极简的每日益智游戏：一次只开一局。
 
-打开 App，系统在数独、二进制、数绘、数回里随机给你今天这一题。玩完或认怂，都会收到一句带点毒舌的收尾——明天再来。
+打开 App，系统在数独、二进制、数绘、数回里随机给你这一题。玩完或认怂，都会收到一句带点毒舌的收尾。未完成可以跨天继续，通关或认怂后再迎下一题。
 
-· 一天一局，不做成刷题工具箱
+· 一次一局，不做成刷题工具箱
 · 离线也能玩，进度保存在本机
 · 难度会按你的节奏悄悄调整，不做难度徽章
 · 连签护盾、月历与图鉴，温和陪你养成习惯
 
-没有排行榜，没有好友，没有填格提示。专注今天这一局。
+没有排行榜，没有好友，没有填格提示。专注这一局。
 ```
 
 **Description（United States · Brainfool）**
 
 ```
-Brainfool is a minimalist daily puzzle: one game a day.
+Brainfool is a minimalist daily puzzle: one active game at a time.
 
-Open the app and get today’s board—Sudoku, Binary, Nonogram, or Slitherlink—chosen for you. Finish or bail, then get a sharp little send-off. Come back tomorrow.
+Open the app and get a board—Sudoku, Binary, Nonogram, or Slitherlink—chosen for you. Finish or bail, then get a sharp little send-off. Unfinished boards carry across days; the next puzzle arrives only after you clear or bail.
 
-· One game a day—not an endless puzzle gym
+· One game at a time—not an endless puzzle gym
 · Fully offline; progress stays on your device
 · Difficulty quietly adapts—no badges, no mode picker
 · Streak shields, month calendar, and gallery keep the habit gentle
 
-No leaderboards, no friends list, no fill-in hints. Just today’s one game.
+No leaderboards, no friends list, no fill-in hints. Just this one game.
 ```
 
-> **勿写：** 高难度 / 最难 / 无限关卡 / 排行榜 / 提示。与产品红线冲突。
+> **勿写：** 高难度 / 最难 / 无限关卡 / 排行榜 / 提示 / 会员福利。与产品红线冲突。
 
 ## Application constants (`constants/config.ts`)
 
