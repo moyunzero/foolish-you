@@ -1,0 +1,146 @@
+# App Store Connect 粘贴清单 · Brainfool / 傻了么 · `2.7.1`
+
+> 纯复制粘贴。iPhone-only（`supportsTablet: false`）— **不要**上传 iPad 截图。  
+> 元数据可挂版本 **2.7.1**。仓库营销版本已对齐 `2.7.1`。  
+> moyun-aso：http://localhost:3001/apps/cmvhl2grk000s01ocm7kyk3fw/actions
+
+---
+
+## 0. 行动中心（先做）
+
+1. 打开行动中心链接（上）。
+2. 找到「修复审计弱项：截图」→ **Dismiss**  
+   备注：`iPhone-only, supportsTablet=false — no iPad screenshots`
+3. 其余「未覆盖关键词」行动：ASC 发布后再等采集；勿为讨好工具塞整短语进 Keywords。
+
+---
+
+## 1. 新建 / 打开版本 `2.7.1`
+
+App Store Connect → 傻了么 / Brainfool → **+ 版本**（或已有 `2.7.1`）
+
+### 1.1 更新说明 · 中国区
+
+```
+· 未完成的一局可以跨天继续，通关或认怂后再迎下一题
+```
+
+### 1.2 What's New · United States
+
+```
+· Unfinished puzzles carry across days—finish or bail, then get the next one.
+```
+
+（隐私政策与权限无变更。本版相对 `2.6.x` 无变盘。）
+
+---
+
+## 2. 美国区（English U.S.）产品页
+
+路径：App 信息 / 版本本地化 → **United States**
+
+### 2.1 副标题（Subtitle · ≤30）
+
+```
+Daily logic puzzles & roast
+```
+
+### 2.2 关键词（Keywords · ≤100 · 逗号后无空格）
+
+整段替换：
+
+```
+iq,test,logic,puzzles,brain,nonogram,training,mind,games,sudoku,picross,takuzu,slitherlink,maze
+```
+
+### 2.3 描述（Description）
+
+```
+Brainfool is a minimalist daily logic puzzle: one active brain game at a time.
+
+Open the app and get a board—Sudoku, Takuzu (binary), Nonogram / Picross, or Slitherlink—chosen for you. Finish or bail, then get a sharp little send-off. Unfinished boards carry across days; the next puzzle arrives only after you clear or bail.
+
+· One game at a time—not an endless brain-training gym
+· Fully offline; progress stays on your device
+· Difficulty quietly adapts—no badges, no mode picker
+· Streak shields, month calendar, and gallery keep the habit gentle
+
+No leaderboards, no friends list, no fill-in hints. Just this one logic puzzle.
+```
+
+> 描述**不要**写 IQ test / official IQ / medical。
+
+---
+
+## 3. 中国区产品页
+
+路径：本地化 → **中国大陆**
+
+### 3.1 副标题
+
+```
+每天一题，毒舌收尾
+```
+
+### 3.2 关键词
+
+```
+数独,数绘,数回,二进制,益智,逻辑,脑力,每日,谜题,离线,无广告,takuzu,nonogram,picross,slitherlink
+```
+
+### 3.3 描述
+
+```
+傻了么是一款极简的每日逻辑益智：一次只开一局脑力谜题。
+
+打开 App，系统在数独、二进制（Takuzu）、数绘（Nonogram / Picross）、数回（Slitherlink）里随机给你这一题。玩完或认怂，都会收到一句带点毒舌的收尾。未完成可以跨天继续，通关或认怂后再迎下一题。
+
+· 一次一局，不做成刷题工具箱
+· 离线也能玩，进度保存在本机
+· 难度会按你的节奏悄悄调整，不做难度徽章
+· 连签护盾、月历与图鉴，温和陪你养成习惯
+
+没有排行榜，没有好友，没有填格提示。专注这一局。
+```
+
+---
+
+## 4. iPhone 截图（可选但建议 · 仅 iPhone 槽位）
+
+**禁止：** iPad 尺寸 / iPad 预览。
+
+建议顺序与叠字（美区英文；中区可译）：
+
+| # | 画面 | 叠字 |
+| ---: | --- | --- |
+| 1 | 盘面（数独或数绘） | `Daily logic puzzles` |
+| 2 | 结果页毒舌 | `One board. Sharp roast.` |
+| 3 | 月历 / 图鉴 | `Your month of puzzles` |
+| 4 | Carry「继续」 | `Pick up where you left off` |
+| 5 | 二进制或数回 | `Sudoku · Takuzu · Nonogram · Slitherlink` |
+
+勿写：高难度 / 无限关卡 / 排行榜 / 提示 / 会员 / 官方智商测试。
+
+---
+
+## 5. 提交后核对
+
+- [ ] 版本号 `2.7.1`；更新说明已粘
+- [ ] 美区副标题 / Keywords / 描述已替换
+- [ ] 中国区副标题 / 关键词 / 描述已替换
+- [ ] 无 iPad 截图
+- [ ]（可选）iPhone 截图叠字含 logic / puzzle(s)
+- [ ] moyun-aso：iPad 行动已 Dismiss
+- [ ] 发布后 1–3 天：搜 `logic puzzles` / `iq test` 看是否进结果
+
+---
+
+## 6. 与 moyun-aso OPEN 行动对照
+
+| 行动 | 本清单 |
+| --- | --- |
+| `iq test` / `logic puzzles` 等 8 词 | §2 副标题 + Keywords 拆词 |
+| 截图 · iPad | §0 Dismiss；§4 不做 |
+| 截图 · 文案含词 | §4 叠字 |
+
+详细说明另见 `docs/CONFIGURATION.md` →「产品页文案（ASO）」。
