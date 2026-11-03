@@ -1,7 +1,7 @@
-# App Store Connect 粘贴清单 · Brainfool / 傻了么 · `2.7.1`
+# App Store Connect 粘贴清单 · Brainfool / 傻了么 · `2.7.2`
 
 > 纯复制粘贴。iPhone-only（`supportsTablet: false`）— **不要**上传 iPad 截图。  
-> 元数据可挂版本 **2.7.1**。仓库营销版本已对齐 `2.7.1`。  
+> 元数据可挂版本 **2.7.2**。仓库营销版本已对齐 `2.7.2`。  
 > moyun-aso：http://localhost:3001/apps/cmvhl2grk000s01ocm7kyk3fw/actions
 
 ---
@@ -15,9 +15,9 @@
 
 ---
 
-## 1. 新建 / 打开版本 `2.7.1`
+## 1. 新建 / 打开版本 `2.7.2`
 
-App Store Connect → 傻了么 / Brainfool → **+ 版本**（或已有 `2.7.1`）
+App Store Connect → 傻了么 / Brainfool → **+ 版本**（或已有 `2.7.2`）
 
 ### 1.1 更新说明 · 中国区
 
@@ -47,11 +47,13 @@ Daily logic puzzles & roast
 
 ### 2.2 关键词（Keywords · ≤100 · 逗号后无空格）
 
-整段替换：
+整段替换（**已去掉**与副标题重复的 `logic`/`puzzles`；**不含** `rust`）：
 
 ```
-iq,test,logic,puzzles,brain,nonogram,training,mind,games,sudoku,picross,takuzu,slitherlink,maze
+iq,test,brain,nonogram,picross,takuzu,binairo,slitherlink,sudoku,mind,games,training,maze,game
 ```
+
+（94/100。副标题已索引 daily / logic / puzzles / roast。）
 
 ### 2.3 描述（Description）
 
@@ -66,6 +68,8 @@ Open the app and get a board—Sudoku, Takuzu (binary), Nonogram / Picross, or S
 · Streak shields, month calendar, and gallery keep the habit gentle
 
 No leaderboards, no friends list, no fill-in hints. Just this one logic puzzle.
+
+Open today. One board. Finish or bail.
 ```
 
 > 描述**不要**写 IQ test / official IQ / medical。
@@ -101,6 +105,8 @@ No leaderboards, no friends list, no fill-in hints. Just this one logic puzzle.
 · 连签护盾、月历与图鉴，温和陪你养成习惯
 
 没有排行榜，没有好友，没有填格提示。专注这一局。
+
+打开 App，就玩今天这一局。通关或认怂，都行。
 ```
 
 ---
@@ -125,7 +131,7 @@ No leaderboards, no friends list, no fill-in hints. Just this one logic puzzle.
 
 ## 5. 提交后核对
 
-- [ ] 版本号 `2.7.1`；更新说明已粘
+- [ ] 版本号 `2.7.2`；更新说明已粘
 - [ ] 美区副标题 / Keywords / 描述已替换
 - [ ] 中国区副标题 / 关键词 / 描述已替换
 - [ ] 无 iPad 截图

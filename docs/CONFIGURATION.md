@@ -26,7 +26,7 @@ Primary Expo configuration (static JSON, no `app.config.js`).
 |------|-------|-------|
 | Display name | 傻了么 | User-facing app name |
 | Slug / scheme | `foolish-you` | Deep links and Expo project slug |
-| Version | `2.7.1` | Marketing version (aligned with `package.json`) |
+| Version | `2.7.2` | Marketing version (aligned with `package.json`) |
 | UI style | `dark` | System appearance default |
 | New architecture | `true` | React Native new arch enabled |
 | Entry | `expo-router/entry` | Set in `package.json` `main` |
@@ -76,14 +76,14 @@ If upload fails with **「捆绑包版本必须高于之前上传的版本 "N"�
 
 Previously `appVersionSource` was `remote`; EAS remote counter (`eas build:version:get`) can drift from App Store Connect if builds were uploaded outside EAS or counters were reset. Local source avoids that mismatch for store releases.
 
-### App Store · 更新说明（`2.7.1` What's New · 待粘贴）
+### App Store · 更新说明（`2.7.2` What's New · 待粘贴）
 
-粘贴到 App Store Connect → 版本 **2.7.1** → **更新说明**（中/英各一份）。隐私政策与权限无变更。  
-**一键粘贴清单：** [`docs/aso/ASC-PASTE-2.7.1.md`](./aso/ASC-PASTE-2.7.1.md)
+粘贴到 App Store Connect → 版本 **2.7.2** → **更新说明**（中/英各一份）。隐私政策与权限无变更。  
+**一键粘贴清单：** [`docs/aso/ASC-PASTE-2.7.2.md`](./aso/ASC-PASTE-2.7.2.md)
 
 > Carry（方案 A）：未完成的一局可跨天继续；通关或认怂后再迎下一题。  
 > **本版无变盘（no board-drift）**：未改 `APP_SALT`、生成器或日题选题；日题 `STORAGE_VERSION` 仍为 **3**；Carry 为行为-only（无新 daily snapshot 字段）；未开的日期盘面与 `2.6.x` 一致。  
-> `2.7.1` = 营销小版本（ASO 产品页挂版）；相对仓库 `2.7.0` 无玩法/存储变更。
+> `2.7.2` = 营销小版本（ASO 文案定稿 + store binary）；相对 `2.7.x` 无玩法/存储变更（no board-drift）。
 
 **中文（傻了么 · 中国区）**
 
@@ -99,7 +99,7 @@ Previously `appVersionSource` was `remote`; EAS remote counter (`eas build:versi
 
 ### App Store · 更新说明（`2.7.0` What's New · 归档）
 
-曾准备挂 `2.7.0`；现以 **`2.7.1`** 为准发版粘贴（文案同 Carry 一句）。勿再新建 `2.7.0` 除非 ASC 已存在该版本草稿。
+曾准备挂 `2.7.0`；现以 **`2.7.2`** 为准发版粘贴（文案同 Carry 一句）。勿再新建 `2.7.0` 除非 ASC 已存在该版本草稿。
 
 ### App Store · 更新说明（`2.6.0` What's New · 待粘贴）
 
@@ -251,8 +251,8 @@ Public privacy policy URL (configure in App Store Connect): `constants/legal.ts`
 ### App Store · 产品页文案（ASO 轻改 · 待粘贴）
 
 **目的：** 去掉「高难度」硬预期，对齐一次一局 + Carry + 毒舌仪式 + 静默自适应；兼顾品类搜索词；不承诺多题/排行/提示。  
-**操作：** App Store Connect → App 信息 → 本地化（中国区 / 美国区）→ **关键词** + 副标题 + 描述。通常**不需**重新提审二进制；若 ASC 要求随版本元数据提交，建议挂 `2.7.1`。  
-**一键粘贴：** [`docs/aso/ASC-PASTE-2.7.1.md`](./aso/ASC-PASTE-2.7.1.md)（含 iPad 行动 Dismiss、美/中区全文、截图叠字）。
+**操作：** App Store Connect → App 信息 → 本地化（中国区 / 美国区）→ **关键词** + 副标题 + 描述。通常**不需**重新提审二进制；若 ASC 要求随版本元数据提交，建议挂 `2.7.2`。  
+**一键粘贴：** [`docs/aso/ASC-PASTE-2.7.2.md`](./aso/ASC-PASTE-2.7.2.md)（含 iPad 行动 Dismiss、美/中区全文、截图叠字）。
 
 #### 关键词（Keywords · ≤100 characters · 逗号分隔、逗号后无空格）
 
@@ -260,10 +260,10 @@ Apple 会索引 App 名 + 副标题 + 本字段；字段内**不要重复**已�
 
 拆词可同时覆盖工具建议的：*iq test* · *logic puzzles* · *brain puzzle* · *nonogram* · *brain training* · *brain test* · *mind games* · *brain games* · *logic games* · *maze puzzle*，并补上品类真名（sudoku / picross / takuzu / slitherlink）。
 
-**United States（95 / 100）— 整段粘贴到 ASC → Keywords**
+**United States（94 / 100）— 整段粘贴到 ASC → Keywords**（勿与副标题重复 `logic`/`puzzles`；勿写 `rust`）
 
 ```
-iq,test,logic,puzzles,brain,nonogram,training,mind,games,sudoku,picross,takuzu,slitherlink,maze
+iq,test,brain,nonogram,picross,takuzu,binairo,slitherlink,sudoku,mind,games,training,maze,game
 ```
 
 **中国区（≤100 字）— 整段粘贴**
@@ -305,6 +305,8 @@ Daily logic puzzles & roast
 · 连签护盾、月历与图鉴，温和陪你养成习惯
 
 没有排行榜，没有好友，没有填格提示。专注这一局。
+
+打开 App，就玩今天这一局。通关或认怂，都行。
 ```
 
 **Description（United States · Brainfool）**
@@ -320,6 +322,8 @@ Open the app and get a board—Sudoku, Takuzu (binary), Nonogram / Picross, or S
 · Streak shields, month calendar, and gallery keep the habit gentle
 
 No leaderboards, no friends list, no fill-in hints. Just this one logic puzzle.
+
+Open today. One board. Finish or bail.
 ```
 
 #### 截图（转化 · 工具提示 3.2 → 10）
