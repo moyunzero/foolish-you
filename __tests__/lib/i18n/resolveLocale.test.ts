@@ -40,7 +40,10 @@ describe('getDeviceLocale', () => {
   });
 
   it('falls back to en when no locales', () => {
-    mockedGetLocales.mockReturnValueOnce([]);
+    // SDK 55 types getLocales as a non-empty tuple; runtime may still be empty.
+    mockedGetLocales.mockReturnValueOnce(
+      [] as unknown as ReturnType<typeof getLocales>,
+    );
     expect(getDeviceLocale()).toBe('en');
   });
 });
