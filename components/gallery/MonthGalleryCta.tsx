@@ -1,6 +1,12 @@
 import * as Sharing from 'expo-sharing';
 import { useCallback, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, Share, Text, View } from 'react-native';
+import {
+  ActivityIndicator,
+  Share,
+  Text,
+  View,
+  type ViewInstance,
+} from 'react-native';
 import { captureRef } from 'react-native-view-shot';
 
 import { colors } from '../../constants/design';
@@ -40,7 +46,7 @@ export default function MonthGalleryCta({
   const { locale, strings } = useI18n();
   const galleryUi = strings.ui.gallery;
   const [state, setState] = useState<GalleryCtaState>('idle');
-  const composerRef = useRef<View>(null);
+  const composerRef = useRef<ViewInstance>(null);
   const [composerCells, setComposerCells] = useState<
     ReturnType<typeof resolveGalleryCell>[]
   >([]);

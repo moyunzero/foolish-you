@@ -1,5 +1,5 @@
 import { forwardRef } from 'react';
-import { Text, View, type View as ViewType } from 'react-native';
+import { Text, View, type ViewInstance } from 'react-native';
 
 import { colors } from '../../constants/design';
 import { getAppDisplayName } from '../../lib/i18n/format';
@@ -18,7 +18,7 @@ function formatDayLabel(dateKey: string): string {
   return `${month}-${day}`;
 }
 
-const MonthGalleryComposer = forwardRef<ViewType, MonthGalleryComposerProps>(
+const MonthGalleryComposer = forwardRef<ViewInstance, MonthGalleryComposerProps>(
   function MonthGalleryComposer({ monthTitle, locale, cells }, ref) {
     return (
       <View

@@ -10,7 +10,7 @@
     "test": "jest",
     "test:rtl": "jest --selectProjects rtl --testTimeout=20000",
     "test:unit": "jest --selectProjects unit",
-    "test:migration": "jest --selectProjects unit --testPathPattern=__tests__/lib/storage/migration",
+    "test:migration": "jest --selectProjects unit --testPathPatterns=__tests__/lib/storage/migration",
     "lint": "expo lint",
     "lockfile:sync": "npx npm@10.9.2 install",
     "lockfile:verify-eas": "npx npm@10.9.2 ci",

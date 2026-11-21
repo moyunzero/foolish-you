@@ -1,4 +1,5 @@
 import React, { type ReactNode } from 'react';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { DailyGameProvider } from '../../contexts/DailyGameContext';
 import { DevToolsUiProvider } from '../../contexts/DevToolsUiContext';
@@ -14,10 +15,12 @@ export function ScreenProviders({
   locale?: Locale;
 }) {
   return (
-    <I18nTestProvider locale={locale}>
-      <DevToolsUiProvider>
-        <DailyGameProvider>{children}</DailyGameProvider>
-      </DevToolsUiProvider>
-    </I18nTestProvider>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <I18nTestProvider locale={locale}>
+        <DevToolsUiProvider>
+          <DailyGameProvider>{children}</DailyGameProvider>
+        </DevToolsUiProvider>
+      </I18nTestProvider>
+    </GestureHandlerRootView>
   );
 }

@@ -8,14 +8,13 @@ module.exports = defineConfig([
     ignores: ['dist/*', 'node_modules/*', '.expo/*'],
   },
   {
-    // SDK 57 eslint-config-expo pulls eslint-plugin-react-hooks@7 React Compiler
-    // rules that fail on existing patterns. Keep lint green for the hop; remediate
-    // product call sites in v2.8-03 (Strict TS / Feel paths) rather than rewrite
-    // behavior mid-upgrade (D-12).
+    // SDK 58 / eslint-plugin-react-hooks@7 Compiler rules: elevated from hop-era
+    // `off` to `warn` (D-15). Feel/board call sites remain product-stable; fix or
+    // file-scope when touching those paths — do not leave permanently silent.
     rules: {
-      'react-hooks/set-state-in-effect': 'off',
-      'react-hooks/purity': 'off',
-      'react-hooks/refs': 'off',
+      'react-hooks/set-state-in-effect': 'warn',
+      'react-hooks/purity': 'warn',
+      'react-hooks/refs': 'warn',
     },
   },
 ]);

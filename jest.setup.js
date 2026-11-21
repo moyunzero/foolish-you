@@ -4,15 +4,37 @@ jest.mock('@react-native-async-storage/async-storage', () =>
   require('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
 
-// SDK 57 / Reanimated 4.5: reanimated/mock pulls worklets native unpackers unless
-// worklets is mocked first (hop-blocking Jest setup for four-gate).
+// RNGH 3 (SDK 58): stub native module — Proxy so new methods don't break Jest.
+const createRnghNativeStub = () =>
+  new Proxy(
+    {},
+    {
+      get: (_t, prop) => {
+        if (prop === '__esModule') return true;
+        return jest.fn();
+      },
+    },
+  );
+
+jest.mock('react-native-gesture-handler/src/RNGestureHandlerModule', () => ({
+  __esModule: true,
+  default: createRnghNativeStub(),
+}));
+
+jest.mock('react-native-gesture-handler/lib/module/RNGestureHandlerModule', () => ({
+  __esModule: true,
+  default: createRnghNativeStub(),
+}));
+
+
+// SDK 57+: mock worklets before any reanimated load (native unpackers).
 jest.mock('react-native-worklets', () =>
   require('react-native-worklets/lib/module/mock'),
 );
 
-jest.mock('react-native-reanimated', () =>
-  require('react-native-reanimated/mock'),
-);
+// SDK 58 / Reanimated 4.7: official mock pulls real index → setCSSEventHandler throw
+// under JSReanimated. Use local lightweight mock (jest/reanimatedMock.js).
+jest.mock('react-native-reanimated', () => require('./jest/reanimatedMock'));
 
 jest.mock('expo-notifications', () => ({
   setNotificationHandler: jest.fn(),
