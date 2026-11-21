@@ -5,7 +5,7 @@
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-import { STORAGE_VERSION } from '../../../constants/config';
+import { APP_SALT, STORAGE_VERSION } from '../../../constants/config';
 import { deriveCalendarCellState } from '../../../lib/calendar/deriveCalendarCellState';
 import {
   isCarrying,
@@ -153,5 +153,9 @@ describe('v27-ship SHIP-01 matrix', () => {
 
   it('daily STORAGE_VERSION remains 3 (ship invariant)', () => {
     expect(STORAGE_VERSION).toBe(3);
+  });
+
+  it('APP_SALT remains foolish-you-v1 (determinism freeze)', () => {
+    expect(APP_SALT).toBe('foolish-you-v1');
   });
 });
