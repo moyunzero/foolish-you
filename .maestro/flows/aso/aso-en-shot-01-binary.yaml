@@ -1,0 +1,21 @@
+appId: com.moyunzero.foolish-you
+---
+- extendedWaitUntil:
+    visible: 'Outcome'
+    timeout: 60000
+- runFlow: subflows/restore-dev-from-result.yaml
+- runFlow: ../v22/subflows/dev-open-panel.yaml
+- tapOn: '重置通关记录'
+- waitForAnimationToEnd:
+    timeout: 3000
+- runFlow: ../v22/subflows/dev-open-panel.yaml
+- tapOn:
+    text: '二进制'
+    below: 'DEV 调试'
+- runFlow: ../v27/subflows/wait-regen-idle.yaml
+- runFlow: ../v27/subflows/dismiss-intro-if-shown.yaml
+- extendedWaitUntil:
+    visible: 'Finish today’s puzzle'
+    timeout: 90000
+- runFlow: ../v22/subflows/dev-hide-bar.yaml
+- takeScreenshot: 01-board-binary

@@ -1,7 +1,7 @@
-# App Store Connect 粘贴清单 · Brainfool / 傻了么 · `2.7.2`
+# App Store Connect 粘贴清单 · Brainfool / 傻了么 · `2.7.4`
 
 > 纯复制粘贴。iPhone-only（`supportsTablet: false`）— **不要**上传 iPad 截图。  
-> 元数据可挂版本 **2.7.2**。仓库营销版本已对齐 `2.7.2`。  
+> 元数据可挂版本 **2.7.4**。仓库营销版本已对齐 `2.7.4`。  
 > moyun-aso：http://localhost:3001/apps/cmvhl2grk000s01ocm7kyk3fw/actions
 
 ---
@@ -15,9 +15,9 @@
 
 ---
 
-## 1. 新建 / 打开版本 `2.7.2`
+## 1. 新建 / 打开版本 `2.7.4`
 
-App Store Connect → 傻了么 / Brainfool → **+ 版本**（或已有 `2.7.2`）
+App Store Connect → 傻了么 / Brainfool → **+ 版本**（或已有 `2.7.4`）
 
 ### 1.1 更新说明 · 中国区
 
@@ -111,19 +111,21 @@ Open today. One board. Finish or bail.
 
 ---
 
-## 4. iPhone 截图（可选但建议 · 仅 iPhone 槽位）
+## 4. iPhone 截图（建议 · 仅 iPhone 6.1″/6.3″（Dynamic Island · medium）槽）
 
-**禁止：** iPad 尺寸 / iPad 预览。
+**禁止：** iPad 尺寸 / iPad 预览 / 任何带 `DEV 调试` 的源图。
 
-建议顺序与叠字（美区英文；中区可译）：
+成品已生成：[`docs/aso/screenshots/`](./screenshots/README.md)（`en/` · `zh/` · 1206×2622）。  
+创意审计（Cursor 代跑）：[`screenshots/CREATIVE-AUDIT.md`](./screenshots/CREATIVE-AUDIT.md)。
 
-| # | 画面 | 叠字 |
-| ---: | --- | --- |
-| 1 | 盘面（数独或数绘） | `Daily logic puzzles` |
-| 2 | 结果页毒舌 | `One board. Sharp roast.` |
-| 3 | 月历 / 图鉴 | `Your month of puzzles` |
-| 4 | Carry「继续」 | `Pick up where you left off` |
-| 5 | 二进制或数回 | `Sudoku · Takuzu · Nonogram · Slitherlink` |
+| # | 画面 | EN 叠字 | 中 叠字 |
+| ---: | --- | --- | --- |
+| 1 | 盘面 | One logic puzzle a day | 打开就是今天这一局 |
+| 2 | 结果页毒舌 | Sharp send-off | 每天一题，毒舌收尾 |
+| 3 | 第二种玩法 | Four logics. Still one deal. | 四种正经谜题，仍是一天一局 |
+| 4 | Carry 叙事 | Cross midnight. Same board. | 未完成？跨天继续 |
+| 5 | 月历 / 图鉴 | A gentle month of puzzles | 温和的一个月 |
+| 6 | 离线 / 认怂 | Fully offline. Zero ads. | 全程离线，无广告 |
 
 勿写：高难度 / 无限关卡 / 排行榜 / 提示 / 会员 / 官方智商测试。
 
@@ -131,11 +133,12 @@ Open today. One board. Finish or bail.
 
 ## 5. 提交后核对
 
-- [ ] 版本号 `2.7.2`；更新说明已粘
+- [ ] 版本号 `2.7.4`；更新说明已粘
 - [ ] 美区副标题 / Keywords / 描述已替换
 - [ ] 中国区副标题 / 关键词 / 描述已替换
 - [ ] 无 iPad 截图
-- [ ]（可选）iPhone 截图叠字含 logic / puzzle(s)
+- [ ] iPhone 6.1″/6.3″ 已换 `docs/aso/screenshots/` 新图（无 DEV）
+- [ ] 美区叠字含 logic / puzzle(s)；中区用 `zh/`
 - [ ] moyun-aso：iPad 行动已 Dismiss
 - [ ] 发布后 1–3 天：搜 `logic puzzles` / `iq test` 看是否进结果
 

@@ -1,0 +1,20 @@
+appId: com.moyunzero.foolish-you
+---
+# Prep: English UI + Binary board, DEV bar hidden. No takeScreenshot (use simctl).
+- launchApp
+- runFlow: ../v27/subflows/wait-board-dismiss-intro.yaml
+- runFlow: ../v22/subflows/dev-set-locale-en.yaml
+- runFlow: ../v22/subflows/dev-open-panel.yaml
+- tapOn:
+    text: '二进制'
+    below: 'DEV 调试'
+- runFlow: ../v27/subflows/wait-regen-idle.yaml
+- runFlow: ../v27/subflows/dismiss-intro-if-shown.yaml
+- extendedWaitUntil:
+    visible: 'Finish today’s puzzle'
+    timeout: 60000
+- runFlow: ../v22/subflows/dev-hide-bar.yaml
+- assertVisible: 'Finish today’s puzzle'
+- assertTrue:
+    condition:
+      notVisible: 'DEV 调试'

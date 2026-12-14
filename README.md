@@ -5,7 +5,7 @@
 > A minimalist **daily puzzle** app. Open it and the app hands you exactly one randomly assigned puzzle — **Sudoku**, **Binary (Takuzu/Binairo)**, **Nonogram (Picross)**, or **Slitherlink** — then closes the loop with a sharp-tongued one-liner. Still one assigned game at a time; an unfinished board can **carry across local midnight** until you clear or bail, then the next day opens.
 
 <p>
-  <img alt="version" src="https://img.shields.io/badge/version-2.7.2-blue" />
+  <img alt="version" src="https://img.shields.io/badge/version-2.7.5-blue" />
   <img alt="platform" src="https://img.shields.io/badge/platform-iOS%20%7C%20Android-lightgrey" />
   <img alt="expo" src="https://img.shields.io/badge/Expo-SDK%2054-000020?logo=expo" />
   <img alt="tests" src="https://img.shields.io/badge/tests-1131%20passing-success" />
@@ -13,7 +13,7 @@
 
 No social feeds, no leaderboards, no fill-in hints — just **today's one game** (with cross-midnight carry when you left it open).
 
-**iOS App Store:** Repo marketing version **`2.7.2`** (Carry + ASO listing paste). Store listing still shows live [`2.5.0`](https://apps.apple.com/app/id6770218110) until the update clears review. Android (Google Play) is not published yet.
+**iOS App Store:** Repo marketing version **`2.7.5`** (Carry + ASO listing paste). Store listing still shows live [`2.5.0`](https://apps.apple.com/app/id6770218110) until the update clears review. Android (Google Play) is not published yet.
 
 **For AI / contributors:** production invariants and layer rules live in [`AGENTS.md`](./AGENTS.md); verification, code review, and manual QA checklists in [`docs/DEVELOPMENT.md`](./docs/DEVELOPMENT.md) and [`docs/TESTING.md`](./docs/TESTING.md); the GSD workflow in [`CLAUDE.md`](./CLAUDE.md).
 
@@ -204,7 +204,7 @@ npm run build:preview:ios
 npm run build:preview:android
 ```
 
-`app.json` configures the app name **傻了么**, bundle ID `com.moyunzero.foolish-you`, and a dark UI. Marketing version in-repo is **`2.7.2`** (EAS `production`; `ios.buildNumber` auto-increments). Store What's New / ASO copy: [`docs/CONFIGURATION.md`](./docs/CONFIGURATION.md) · paste checklist [`docs/aso/ASC-PASTE-2.7.2.md`](./docs/aso/ASC-PASTE-2.7.2.md). Retention KPIs are read from App Store Connect Analytics — there is no third-party analytics SDK in the app.
+`app.json` configures the app name **傻了么**, bundle ID `com.moyunzero.foolish-you`, and a dark UI. Marketing version in-repo is **`2.7.5`** (EAS `production`; `ios.buildNumber` auto-increments). Store What's New / ASO copy: [`docs/CONFIGURATION.md`](./docs/CONFIGURATION.md) · paste checklist [`docs/aso/ASC-PASTE-2.7.5.md`](./docs/aso/ASC-PASTE-2.7.5.md). Retention KPIs are read from App Store Connect Analytics — there is no third-party analytics SDK in the app.
 
 ---
 
@@ -225,7 +225,7 @@ npm run build:preview:android
 |-------|----|----|-----|--------|------------------|
 | v1.0 (shipped baseline) | — | — | — | live | 0% (no entry) |
 | v1.1 target (≈ 3 mo) | 32% | 12% | 5% | ≥ 4.4 | ≥ 3% |
-| **Current v2.7 (`2.7.2` shipping; store may still show `2.5.0`)** | TBD (ASC) | TBD (ASC) | TBD (ASC) | ≥ 4.5 target | ≥ 5% target |
+| **Current v2.7 (`2.7.5` shipping; store may still show `2.5.0`)** | TBD (ASC) | TBD (ASC) | TBD (ASC) | ≥ 4.5 target | ≥ 5% target |
 | Post-v2.0 (≈ 6 mo) | **35%+** | **15%+** | **7%+** | **≥ 4.5** | ≥ 5% |
 | 12-month target | 38% | 18% | 9% | 4.6 | 7% |
 
@@ -245,7 +245,7 @@ npm run build:preview:android
 | **v2.4** | **Live** (`2.4.1`) | ✅ Sunday Special + ✅ Nonogram expansion; ✅ Composition polish; Content Depth (week-rhythm bands + Nonogram 120) shipped in `2.5.0` | Sunday ritual (D7) + fill thinnest content gap + host-crafted play chrome |
 | **v2.5** | **Live** (`2.5.0`) | ✅ Content Depth (week rhythm + Nonogram 120) + ✅ Adaptive Mastery (per-type mastery tiers, local avoid-repeat); 5th type still deferred | Personal difficulty fit without badges · honest board-drift disclosure |
 | **v2.6** | In `2.7.x` binary (Feel) | ✅ Undo / Sudoku notes / drag-fill / first-meet demos / haptics / board signature; no board-drift vs `2.5.0` | Host-crafted feel without changing daily boards |
-| **v2.7** | **Shipping** (`2.7.2`) | ✅ Carry: unfinished `playing` keeps across midnight; clear/bail then next daily; carry-aware CTA / reminder / push; no board-drift vs `2.6.x` | Reduce abandon from unfinished overnight boards |
+| **v2.7** | **Shipping** (`2.7.5`) | ✅ Carry: unfinished `playing` keeps across midnight; clear/bail then next daily; carry-aware CTA / reminder / push; no board-drift vs `2.6.x` | Reduce abandon from unfinished overnight boards |
 | **v3.0** | Parked | QR backup/restore (progress + streak + calendar); optional Android ship in same cycle | Device transfer without accounts |
 | **v3.1** | Planned | **Year in 傻了么** annual long-image (reuse month gallery pipeline) | Wrapped-style share; schedule before Q4 |
 | **v4.0** | Planned | Anonymous challenge codes (“play my day”); optional aggregate social proof | Conversation without friend list |

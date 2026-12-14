@@ -1,0 +1,16 @@
+appId: com.moyunzero.foolish-you
+---
+- runFlow:
+    when:
+      notVisible: 'DEV 调试'
+    commands:
+      - scrollUntilVisible:
+          element:
+            text: 'Privacy policy'
+          direction: DOWN
+          timeout: 20000
+          visibilityPercentage: 50
+      - longPressOn: 'Privacy policy'
+      - extendedWaitUntil:
+          visible: 'DEV 调试'
+          timeout: 15000

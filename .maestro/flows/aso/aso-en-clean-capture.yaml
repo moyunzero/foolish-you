@@ -1,0 +1,186 @@
+appId: com.moyunzero.foolish-you
+---
+# EN ASO sources — hide DEV bar before every takeScreenshot.
+# Restore DEV on result via long-press Privacy (subflow). No clearState.
+
+- runFlow:
+    when:
+      visible: '打开'
+    commands:
+      - tapOn: '打开'
+- runFlow:
+    when:
+      visible: 'Skip — start playing'
+    commands:
+      - tapOn: 'Skip — start playing'
+- runFlow:
+    when:
+      visible: 'Bail'
+    commands:
+      - tapOn:
+          text: 'Bail'
+          below: 'Keep going'
+
+- extendedWaitUntil:
+    visible: 'Outcome'
+    timeout: 120000
+- runFlow: subflows/restore-dev-from-result.yaml
+- runFlow: ../v22/subflows/dev-open-panel.yaml
+- tapOn: '重置通关记录'
+- waitForAnimationToEnd:
+    timeout: 2500
+- runFlow: ../v22/subflows/dev-open-panel.yaml
+- tapOn:
+    text: '预览·English'
+    optional: true
+
+# ——— 01 Binary board ———
+- runFlow: ../v22/subflows/dev-open-panel.yaml
+- tapOn:
+    text: '二进制'
+    below: 'DEV 调试'
+- runFlow: ../v27/subflows/wait-regen-idle.yaml
+- runFlow: ../v27/subflows/dismiss-intro-if-shown.yaml
+- extendedWaitUntil:
+    visible: 'Finish today’s puzzle'
+    timeout: 60000
+- runFlow: ../v22/subflows/dev-hide-bar.yaml
+- takeScreenshot: 01-board-binary
+- tapOn: 'Bail today'
+- extendedWaitUntil:
+    visible: 'Bail'
+    timeout: 15000
+- tapOn:
+    text: 'Bail'
+    below: 'Keep going'
+- extendedWaitUntil:
+    visible: 'Outcome'
+    timeout: 60000
+- runFlow: subflows/restore-dev-from-result.yaml
+
+# ——— 03 Sudoku ———
+- runFlow: subflows/restore-dev-from-result.yaml
+- runFlow: ../v22/subflows/dev-open-panel.yaml
+- tapOn: '重置通关记录'
+- waitForAnimationToEnd:
+    timeout: 2000
+- runFlow: ../v22/subflows/dev-open-panel.yaml
+- tapOn:
+    text: '数独'
+    below: 'DEV 调试'
+- runFlow: ../v27/subflows/wait-regen-idle.yaml
+- runFlow: ../v27/subflows/dismiss-intro-if-shown.yaml
+- extendedWaitUntil:
+    visible: 'Finish today’s puzzle'
+    timeout: 60000
+- runFlow: ../v22/subflows/dev-hide-bar.yaml
+- takeScreenshot: 03-sudoku
+- tapOn: 'Bail today'
+- extendedWaitUntil:
+    visible: 'Bail'
+    timeout: 15000
+- tapOn:
+    text: 'Bail'
+    below: 'Keep going'
+- extendedWaitUntil:
+    visible: 'Outcome'
+    timeout: 60000
+- runFlow: subflows/restore-dev-from-result.yaml
+
+# ——— 04 Nonogram ———
+- runFlow: subflows/restore-dev-from-result.yaml
+- runFlow: ../v22/subflows/dev-open-panel.yaml
+- tapOn: '重置通关记录'
+- waitForAnimationToEnd:
+    timeout: 2000
+- runFlow: ../v22/subflows/dev-open-panel.yaml
+- tapOn:
+    text: '数绘'
+    below: 'DEV 调试'
+- runFlow: ../v27/subflows/wait-regen-idle.yaml
+- runFlow: ../v27/subflows/dismiss-intro-if-shown.yaml
+- extendedWaitUntil:
+    visible: 'Finish today’s puzzle'
+    timeout: 60000
+- runFlow: ../v22/subflows/dev-hide-bar.yaml
+- takeScreenshot: 04-nonogram
+- tapOn: 'Bail today'
+- extendedWaitUntil:
+    visible: 'Bail'
+    timeout: 15000
+- tapOn:
+    text: 'Bail'
+    below: 'Keep going'
+- extendedWaitUntil:
+    visible: 'Outcome'
+    timeout: 60000
+- runFlow: subflows/restore-dev-from-result.yaml
+
+# ——— 02 Roast (cleared result) ———
+- runFlow: subflows/restore-dev-from-result.yaml
+- runFlow: ../v22/subflows/dev-open-panel.yaml
+- tapOn: '重置通关记录'
+- waitForAnimationToEnd:
+    timeout: 2000
+- runFlow: ../v22/subflows/dev-open-panel.yaml
+- tapOn:
+    text: '近况·火热'
+- extendedWaitUntil:
+    visible: 'Finish today’s puzzle'
+    timeout: 45000
+- runFlow: ../v22/subflows/dev-open-panel.yaml
+- tapOn:
+    text: '一键通关'
+    below: '温和成长 QA（注入 history → 通关注入 → 结果页 / 月历）'
+- runFlow:
+    when:
+      visible: 'Later'
+    commands:
+      - tapOn: 'Later'
+- extendedWaitUntil:
+    visible: 'Today · Cleared'
+    timeout: 60000
+- runFlow: ../v22/subflows/dev-hide-bar.yaml
+- takeScreenshot: 02-roast
+
+# ——— 05 Calendar ———
+- runFlow: subflows/restore-dev-from-result.yaml
+- tapOn: 'View this month calendar'
+- waitForAnimationToEnd:
+    timeout: 3000
+- extendedWaitUntil:
+    visible:
+      id: calendar-month-sheet
+    timeout: 20000
+- runFlow: ../v22/subflows/dev-hide-bar.yaml
+- takeScreenshot: 05-calendar
+- back
+
+# ——— 06 Bail ———
+- runFlow: subflows/restore-dev-from-result.yaml
+- runFlow: ../v22/subflows/dev-open-panel.yaml
+- tapOn: '重置通关记录'
+- waitForAnimationToEnd:
+    timeout: 2000
+- runFlow: ../v22/subflows/dev-open-panel.yaml
+- tapOn:
+    text: '数回'
+    below: 'DEV 调试'
+- runFlow: ../v27/subflows/wait-regen-idle.yaml
+- runFlow: ../v27/subflows/dismiss-intro-if-shown.yaml
+- extendedWaitUntil:
+    visible: 'Finish today’s puzzle'
+    timeout: 60000
+- runFlow: ../v22/subflows/dev-hide-bar.yaml
+- tapOn: 'Bail today'
+- extendedWaitUntil:
+    visible: 'Bail'
+    timeout: 15000
+- tapOn:
+    text: 'Bail'
+    below: 'Keep going'
+- extendedWaitUntil:
+    visible: 'Today · Bailed out'
+    timeout: 60000
+- runFlow: ../v22/subflows/dev-hide-bar.yaml
+- takeScreenshot: 06-bail

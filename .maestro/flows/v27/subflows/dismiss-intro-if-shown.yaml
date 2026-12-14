@@ -29,3 +29,15 @@ appId: com.moyunzero.foolish-you
       visible: '知道了'
     commands:
       - tapOn: '知道了'
+- runFlow:
+    when:
+      visible: 'Skip — play now'
+    commands:
+      - tapOn: 'Skip — play now'
+      - waitForAnimationToEnd:
+          timeout: 3000
+- runFlow:
+    when:
+      visible: 'Got it'
+    commands:
+      - tapOn: 'Got it'

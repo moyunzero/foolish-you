@@ -1,0 +1,5 @@
+appId: com.moyunzero.foolish-you
+# Env: SHOT_NAME (e.g. 01-board-binary)
+---
+- runFlow: ../v22/subflows/dev-hide-bar.yaml
+- takeScreenshot: ${SHOT_NAME}

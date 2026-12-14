@@ -104,3 +104,11 @@ docs/PRODUCT-NARRATIVE.md
 # App Store Connect / analytics exports (personal traffic data)
 project-data-analyse/
 .claude/
+
+# Python
+**/__pycache__/
+*.py[cod]
+
+# ASO Maestro run dumps (keep clean/*.png only)
+docs/aso/screenshots/sources-en/**/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]_*
+docs/aso/screenshots/sources-en/**/screenshots/

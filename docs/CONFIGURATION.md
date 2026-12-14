@@ -26,12 +26,12 @@ Primary Expo configuration (static JSON, no `app.config.js`).
 |------|-------|-------|
 | Display name | 傻了么 | User-facing app name |
 | Slug / scheme | `foolish-you` | Deep links and Expo project slug |
-| Version | `2.7.2` | Marketing version (aligned with `package.json`) |
+| Version | `2.7.5` | Marketing version (aligned with `package.json`) |
 | UI style | `dark` | System appearance default |
 | New architecture | `true` | React Native new arch enabled |
 | Entry | `expo-router/entry` | Set in `package.json` `main` |
 | Plugins | `expo-router`, `expo-font`, `expo-localization`, `expo-notifications`, `@react-native-community/datetimepicker` | Router, fonts, locale, local reminders |
-| iOS bundle ID | `com.moyunzero.foolish-you` | `buildNumber`: `30` in `app.json` → next production build **31** (`autoIncrement`) |
+| iOS bundle ID | `com.moyunzero.foolish-you` | `buildNumber`: `40` in `app.json` → next production build **41** (`autoIncrement`) |
 | Android package | `com.moyunzero.foolishyou` | `versionCode`: `3` |
 | Splash / icons | `./assets/*` | Background `#0a0a0a` (matches design canvas) |
 
@@ -76,14 +76,14 @@ If upload fails with **「捆绑包版本必须高于之前上传的版本 "N"�
 
 Previously `appVersionSource` was `remote`; EAS remote counter (`eas build:version:get`) can drift from App Store Connect if builds were uploaded outside EAS or counters were reset. Local source avoids that mismatch for store releases.
 
-### App Store · 更新说明（`2.7.2` What's New · 待粘贴）
+### App Store · 更新说明（`2.7.5` What's New · 待粘贴）
 
-粘贴到 App Store Connect → 版本 **2.7.2** → **更新说明**（中/英各一份）。隐私政策与权限无变更。  
-**一键粘贴清单：** [`docs/aso/ASC-PASTE-2.7.2.md`](./aso/ASC-PASTE-2.7.2.md)
+粘贴到 App Store Connect → 版本 **2.7.5** → **更新说明**（中/英各一份）。隐私政策与权限无变更。  
+**一键粘贴清单：** [`docs/aso/ASC-PASTE-2.7.5.md`](./aso/ASC-PASTE-2.7.5.md)
 
 > Carry（方案 A）：未完成的一局可跨天继续；通关或认怂后再迎下一题。  
 > **本版无变盘（no board-drift）**：未改 `APP_SALT`、生成器或日题选题；日题 `STORAGE_VERSION` 仍为 **3**；Carry 为行为-only（无新 daily snapshot 字段）；未开的日期盘面与 `2.6.x` 一致。  
-> `2.7.2` = 营销小版本（ASO 文案定稿 + store binary）；相对 `2.7.x` 无玩法/存储变更（no board-drift）。
+> `2.7.5` = 营销小版本（ASO 文案定稿 + store binary）；相对 `2.7.x` 无玩法/存储变更（no board-drift）。
 
 **中文（傻了么 · 中国区）**
 
@@ -99,7 +99,7 @@ Previously `appVersionSource` was `remote`; EAS remote counter (`eas build:versi
 
 ### App Store · 更新说明（`2.7.0` What's New · 归档）
 
-曾准备挂 `2.7.0`；现以 **`2.7.2`** 为准发版粘贴（文案同 Carry 一句）。勿再新建 `2.7.0` 除非 ASC 已存在该版本草稿。
+曾准备挂 `2.7.0`；现以 **`2.7.5`** 为准发版粘贴（文案同 Carry 一句）。勿再新建 `2.7.0` 除非 ASC 已存在该版本草稿。
 
 ### App Store · 更新说明（`2.6.0` What's New · 待粘贴）
 
@@ -251,8 +251,8 @@ Public privacy policy URL (configure in App Store Connect): `constants/legal.ts`
 ### App Store · 产品页文案（ASO 轻改 · 待粘贴）
 
 **目的：** 去掉「高难度」硬预期，对齐一次一局 + Carry + 毒舌仪式 + 静默自适应；兼顾品类搜索词；不承诺多题/排行/提示。  
-**操作：** App Store Connect → App 信息 → 本地化（中国区 / 美国区）→ **关键词** + 副标题 + 描述。通常**不需**重新提审二进制；若 ASC 要求随版本元数据提交，建议挂 `2.7.2`。  
-**一键粘贴：** [`docs/aso/ASC-PASTE-2.7.2.md`](./aso/ASC-PASTE-2.7.2.md)（含 iPad 行动 Dismiss、美/中区全文、截图叠字）。
+**操作：** App Store Connect → App 信息 → 本地化（中国区 / 美国区）→ **关键词** + 副标题 + 描述。通常**不需**重新提审二进制；若 ASC 要求随版本元数据提交，建议挂 `2.7.5`。  
+**一键粘贴：** [`docs/aso/ASC-PASTE-2.7.5.md`](./aso/ASC-PASTE-2.7.5.md)（含 iPad 行动 Dismiss、美/中区全文、截图叠字）。
 
 #### 关键词（Keywords · ≤100 characters · 逗号分隔、逗号后无空格）
 

@@ -1,0 +1,42 @@
+appId: com.moyunzero.foolish-you
+---
+- runFlow:
+    when:
+      visible: '打开'
+    commands:
+      - tapOn: '打开'
+- runFlow:
+    when:
+      visible: 'Skip — start playing'
+    commands:
+      - tapOn: 'Skip — start playing'
+- runFlow:
+    when:
+      visible: 'Bail'
+    commands:
+      - tapOn:
+          text: 'Bail'
+          below: 'Keep going'
+- extendedWaitUntil:
+    visible: 'Outcome'
+    timeout: 120000
+- runFlow:
+    when:
+      notVisible: 'DEV 调试'
+    commands:
+      - scrollUntilVisible:
+          element:
+            text: 'View privacy policy'
+          direction: DOWN
+          timeout: 30000
+          visibilityPercentage: 50
+      - longPressOn: 'View privacy policy'
+      - extendedWaitUntil:
+          visible: 'DEV 调试'
+          timeout: 20000
+- runFlow: ../v22/subflows/dev-open-panel.yaml
+- tapOn: '重置通关记录'
+- waitForAnimationToEnd:
+    timeout: 2500
+- runFlow: ../v22/subflows/dev-set-locale-en.yaml
+- takeScreenshot: setup-ready

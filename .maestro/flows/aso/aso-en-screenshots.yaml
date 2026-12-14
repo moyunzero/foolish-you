@@ -1,0 +1,132 @@
+appId: com.moyunzero.foolish-you
+ios:
+  snapshotKeyHonorModalViews: true
+---
+# ASO EN sources. Keep DEV bar collapsed (not hidden) so next steps still work.
+# generate_screenshots.py crops the bottom DEV strip from sources.
+
+# ——— 01 Binary board ———
+# Do NOT clearState — expo-dev-client would drop Metro and sit on the launcher.
+# Soft reset via DEV「重置通关记录」+ force type instead.
+- launchApp
+- runFlow: ../v27/subflows/wait-board-dismiss-intro.yaml
+- runFlow: ../v22/subflows/dev-set-locale-en.yaml
+- runFlow: ../v22/subflows/dev-open-panel.yaml
+- tapOn:
+    text: '二进制'
+    below: 'DEV 调试'
+- runFlow: ../v27/subflows/wait-regen-idle.yaml
+- runFlow: ../v27/subflows/dismiss-intro-if-shown.yaml
+- extendedWaitUntil:
+    visible: 'Finish today’s puzzle'
+    timeout: 60000
+- runFlow:
+    when:
+      visible: '一键通关'
+    commands:
+      - tapOn: 'DEV 调试'
+- takeScreenshot: 01-board-binary
+
+# ——— 03 Sudoku ———
+- runFlow: ../v22/subflows/dev-open-panel.yaml
+- tapOn:
+    text: '数独'
+    below: 'DEV 调试'
+- runFlow: ../v27/subflows/wait-regen-idle.yaml
+- runFlow: ../v27/subflows/dismiss-intro-if-shown.yaml
+- extendedWaitUntil:
+    visible: 'Finish today’s puzzle'
+    timeout: 60000
+- runFlow:
+    when:
+      visible: '一键通关'
+    commands:
+      - tapOn: 'DEV 调试'
+- takeScreenshot: 03-sudoku
+
+# ——— 04 Nonogram ———
+- runFlow: ../v22/subflows/dev-open-panel.yaml
+- tapOn:
+    text: '数绘'
+    below: 'DEV 调试'
+- runFlow: ../v27/subflows/wait-regen-idle.yaml
+- runFlow: ../v27/subflows/dismiss-intro-if-shown.yaml
+- extendedWaitUntil:
+    visible: 'Finish today’s puzzle'
+    timeout: 60000
+- runFlow:
+    when:
+      visible: '一键通关'
+    commands:
+      - tapOn: 'DEV 调试'
+- takeScreenshot: 04-nonogram
+
+# ——— 02 Roast ———
+- runFlow: ../v22/subflows/dev-open-panel.yaml
+- tapOn:
+    text: '近况·火热'
+- extendedWaitUntil:
+    visible: 'Finish today’s puzzle'
+    timeout: 45000
+- runFlow: ../v22/subflows/dev-open-panel.yaml
+- tapOn:
+    text: '一键通关'
+    below: '温和成长 QA（注入 history → 通关注入 → 结果页 / 月历）'
+- runFlow:
+    when:
+      visible: '以后'
+    commands:
+      - tapOn: '以后'
+- extendedWaitUntil:
+    visible: 'Today · Cleared'
+    timeout: 60000
+- runFlow:
+    when:
+      visible: '一键通关'
+    commands:
+      - tapOn: 'DEV 调试'
+- takeScreenshot: 02-roast
+
+# ——— 05 Calendar ———
+- tapOn:
+    text: 'View this month calendar'
+- waitForAnimationToEnd:
+    timeout: 3000
+- extendedWaitUntil:
+    visible:
+      id: calendar-month-sheet
+    timeout: 20000
+- takeScreenshot: 05-calendar
+- back
+
+# ——— 06 Bail ———
+- runFlow: ../v22/subflows/dev-open-panel.yaml
+- tapOn:
+    text: '数回'
+    below: 'DEV 调试'
+- runFlow: ../v27/subflows/wait-regen-idle.yaml
+- runFlow: ../v27/subflows/dismiss-intro-if-shown.yaml
+- extendedWaitUntil:
+    visible: 'Finish today’s puzzle'
+    timeout: 60000
+- runFlow:
+    when:
+      visible: '一键通关'
+    commands:
+      - tapOn: 'DEV 调试'
+- tapOn:
+    text: 'Bail today'
+- extendedWaitUntil:
+    visible: 'Give up today’s puzzle?'
+    timeout: 15000
+- tapOn:
+    text: 'Give up'
+- extendedWaitUntil:
+    visible: 'Today · Bailed out'
+    timeout: 60000
+- runFlow:
+    when:
+      visible: '一键通关'
+    commands:
+      - tapOn: 'DEV 调试'
+- takeScreenshot: 06-bail
